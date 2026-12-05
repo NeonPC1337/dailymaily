@@ -4,7 +4,8 @@
   "description": "DailyMaily – jeden Tag eine zufällige Frage beantworten, mit Streaks, Punkten und Abzeichen",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "sync-worker": "node tools/sync-worker.js"
   },
   "engines": {
     "node": ">=18"

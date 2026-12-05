@@ -4,9 +4,28 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 
 let me = null, today = null, selected = null, boardData = null, boardKey = 'byStreak', authMode = 'login';
 
+// Server-Adresse: leer = gleicher Server (node server.js), sonst z. B. der Cloudflare Worker (config.js)
+const API_BASE = String((window.DM_CONFIG && window.DM_CONFIG.apiUrl) || '').trim().replace(/\/+$/, '');
+const NO_BACKEND = !API_BASE && location.hostname.endsWith('github.io');
+// Login und Gast-Kennung liegen im Browser (localStorage) und gehen als Header mit,
+// damit es auch funktioniert, wenn Seite und Server auf verschiedenen Adressen liegen.
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
+};
 async function api(path, body) {
-  const res = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  if (NO_BACKEND) throw new Error('Der Server ist noch nicht eingerichtet (config.js → apiUrl).');
+  const headers = {};
+  const tok = store.get('dmToken'), gid = store.get('dmGuest');
+  if (tok) headers.Authorization = 'Bearer ' + tok;
+  if (gid) headers['X-Guest-Id'] = gid;
+  if (body) headers['Content-Type'] = 'application/json';
+  let res;
+  try { res = await fetch(API_BASE + '/api/' + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers }); }
+  catch { throw new Error('Keine Verbindung zum Server.'); }
   const data = await res.json().catch(() => ({}));
+  if (data.token !== undefined) store.set('dmToken', data.token);
+  if (data.guestId) store.set('dmGuest', data.guestId);
   if (!res.ok) throw new Error(data.error || 'Fehler');
   return data;
 }
@@ -249,5 +268,6 @@ $('auth-form').onsubmit = async (e) => {
 (async () => {
   try { me = (await api('me')).user; } catch {}
   renderUserbox();
-  await loadToday();
+  try { await loadToday(); }
+  catch (e) { $('q-text').textContent = e.message; $('q-total').textContent = ''; }
 })();

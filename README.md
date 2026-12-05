@@ -1,4 +1,4 @@
-<p align="center"><img src="public/logo.svg" width="96" alt="DailyMaily Logo"></p>
+<p align="center"><img src="docs/logo.svg" width="96" alt="DailyMaily Logo"></p>
 
 # DailyMaily – deine Tagesfrage
 
@@ -16,7 +16,54 @@ Jeden Tag eine zufällige Frage für alle, z.B. „Welche Farbe hat deine Hose h
   - Balken-Statistik, Live-Feed, aktivste Städte.
 - **Rangliste** nach Streak oder Punkten, **Profil** mit Abzeichen und Verlauf.
 
-## Starten
+## Live auf GitHub Pages
+
+Die Seite selbst (Ordner `docs/`) liegt auf GitHub Pages. Gespeichert werden die Antworten von einem kleinen,
+kostenlosen **Cloudflare Worker** mit einer **D1-Datenbank** (`worker/worker.js`), weil GitHub Pages nur Dateien
+ausliefern, aber nichts speichern kann.
+
+### 1. Seite auf GitHub Pages schalten
+
+1. Im Repository: **Settings → Pages → Build and deployment**.
+2. Source: **Deploy from a branch**, Branch: **main**, Ordner: **/docs** → **Save**.
+3. Nach ca. einer Minute ist die Seite unter `https://neonpc1337.github.io/dailymaily/` erreichbar.
+   Bis Schritt 2 erledigt ist, zeigt sie „Der Server ist noch nicht eingerichtet“.
+
+### 2. Datenbank anlegen (Cloudflare, kostenlos)
+
+1. Auf <https://dash.cloudflare.com> einloggen (dasselbe Konto wie für Bim Live Wien geht).
+2. **Storage & Databases → D1 SQL Database → Create**, Name `dailymaily` → **Create**.
+   Tabellen musst du keine anlegen, das macht der Worker beim ersten Aufruf selbst.
+
+### 3. Worker anlegen
+
+1. **Workers & Pages → Create → Create Worker** (Vorlage „Hello World“), Name `dailymaily`, **Deploy**.
+2. **Edit code**, den gesamten Inhalt von [`worker/worker.js`](worker/worker.js) hineinkopieren, **Deploy**.
+3. Im Worker unter **Settings → Bindings → Add → D1 database**: Variable name **`DB`**,
+   Datenbank `dailymaily` → **Deploy/Save**.
+4. Die Adresse des Workers kopieren, z. B. `https://dailymaily.<dein-name>.workers.dev`.
+   Test: die Adresse im Browser öffnen, es sollte `{"ok":true,"name":"DailyMaily","db":true}` erscheinen.
+
+### 4. Seite mit dem Worker verbinden
+
+In [`docs/config.js`](docs/config.js) bei `apiUrl` die Worker-Adresse eintragen und committen:
+
+```js
+window.DM_CONFIG = { apiUrl: 'https://dailymaily.<dein-name>.workers.dev' };
+```
+
+Fertig: `https://neonpc1337.github.io/dailymaily/` ist live, alle Besucher teilen dieselben Antworten und dieselbe Rangliste.
+
+Welche Seiten den Worker benutzen dürfen, steht oben im Worker in `ALLOWED_ORIGINS`
+(eingetragen: `https://neonpc1337.github.io` und `localhost`). Bei einer eigenen Domain dort ergänzen.
+
+**Fragen ändern:** `questions.js` bearbeiten, dann `npm run sync-worker` ausführen (kopiert die Fragen in
+`worker/worker.js`) und den Worker-Code in Cloudflare neu einfügen.
+
+**Kosten:** Das Gratiskontingent von Cloudflare (100.000 Worker-Aufrufe und 100.000 Datenbank-Schreibvorgänge pro Tag)
+reicht für einige tausend aktive Nutzer.
+
+## Lokal starten
 
 Benötigt nur **Node.js 18+**, keine Pakete.
 
@@ -35,14 +82,15 @@ Optional: `PORT=8080 node server.js`, Zeitzone mit `TZ_APP=Europe/Berlin` (Stand
 
 | Datei | Inhalt |
 |---|---|
-| `server.js` | HTTP-Server, REST-API, Speicherung in `data/db.json` (wird beim ersten Start angelegt, nicht im Repo) |
-| `questions.js` | Fragenpool – einfach Fragen ergänzen |
-| `public/` | Frontend (HTML/CSS/JS, mobil optimiert), `logo.svg` |
+| `server.js` | Lokaler HTTP-Server, REST-API, Speicherung in `data/db.json` (wird beim ersten Start angelegt, nicht im Repo) |
+| `worker/worker.js` | Dieselbe API als Cloudflare Worker mit D1-Datenbank, für den Live-Betrieb mit GitHub Pages |
+| `questions.js` | Fragenpool – einfach Fragen ergänzen (danach `npm run sync-worker`) |
+| `docs/` | Frontend (HTML/CSS/JS, mobil optimiert), `logo.svg`, `config.js` (Server-Adresse) – wird von GitHub Pages ausgeliefert |
 | `start.bat` | Startskript für Windows |
 
 ## Logik
 
-- **Eine Antwort pro Tag** pro Account bzw. pro Gast-Cookie.
+- **Eine Antwort pro Tag** pro Account bzw. pro Gast (Kennung im Browser gespeichert).
 - **Punkte:** 10 pro Antwort, +2 pro Streak-Tag (max. 50/Tag). Level = √(Punkte/50)+1.
 - **Streak:** reißt ab, wenn man einen Tag auslässt.
 - **Gäste** erscheinen im Feed, bekommen aber keine Streaks/Punkte und können keine registrierten Namen nutzen.
@@ -52,9 +100,9 @@ Optional: `PORT=8080 node server.js`, Zeitzone mit `TZ_APP=Europe/Berlin` (Stand
 
 `GET /api/me` · `POST /api/register` · `POST /api/login` · `POST /api/logout` · `GET /api/today` · `POST /api/answer` · `GET /api/city?name=…` · `GET /api/leaderboard` · `GET /api/history`
 
-## Für den Live-Betrieb
+## Hinweise
 
-- Hinter einen Reverse-Proxy mit HTTPS (z.B. Caddy oder nginx) stellen und dem Session-Cookie `; Secure` anhängen.
-- Mit `pm2` oder systemd dauerhaft laufen lassen.
-- Ab ein paar tausend aktiven Nutzern die JSON-Datei durch SQLite oder Postgres ersetzen.
+- Live geht es am einfachsten über GitHub Pages + Cloudflare Worker (siehe oben). Wer `server.js` stattdessen auf
+  einem eigenen Server betreibt: hinter einen Reverse-Proxy mit HTTPS (z.B. Caddy oder nginx) stellen und mit `pm2`
+  oder systemd dauerhaft laufen lassen.
 - Vor dem öffentlichen Start einen Wortfilter für eigene Antworten einbauen.

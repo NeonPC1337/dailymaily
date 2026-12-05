@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const TZ = process.env.TZ_APP || 'Europe/Vienna';
 const DATA_DIR = path.join(__dirname, 'data');
 const DB_FILE = path.join(DATA_DIR, 'db.json');
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = path.join(__dirname, 'docs');
 const SESSION_DAYS = 60;
 
 // ---------- Datenbank (JSON-Datei, atomar geschrieben) ----------
@@ -88,19 +88,26 @@ function checkPassword(pw, stored) {
   const test = crypto.scryptSync(pw, salt, 64);
   return crypto.timingSafeEqual(test, Buffer.from(hash, 'hex'));
 }
-function parseCookies(req) {
-  return Object.fromEntries((req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).filter((p) => p[0]).map(([k, ...v]) => [k, decodeURIComponent(v.join('='))]));
+// Login-Token und Gast-Kennung kommen als Header (Authorization: Bearer …, X-Guest-Id),
+// genauso wie beim Cloudflare Worker (worker/worker.js).
+function bearer(req) {
+  const m = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization || '');
+  return m ? m[1] : null;
+}
+function guestHeader(req) {
+  const g = String(req.headers['x-guest-id'] || '');
+  return /^[a-f0-9]{32}$/.test(g) ? g : null;
 }
 function sessionUser(req) {
-  const tok = parseCookies(req).sid;
+  const tok = bearer(req);
   const s = tok && db.sessions[tok];
   if (!s || s.expires < Date.now()) return null;
   return db.users[s.user] || null;
 }
-function createSession(res, key) {
+function createSession(key) {
   const tok = crypto.randomBytes(32).toString('hex');
   db.sessions[tok] = { user: key, expires: Date.now() + SESSION_DAYS * 86400000 };
-  res.setHeader('Set-Cookie', `sid=${tok}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_DAYS * 86400}`);
+  return tok;
 }
 
 // ---------- Rate-Limit für Login/Registrierung ----------
@@ -192,7 +199,7 @@ function hourInTz() {
 async function api(req, res, route) {
   const ip = req.socket.remoteAddress;
   const user = sessionUser(req);
-  const cookies = parseCookies(req);
+  const gidIn = guestHeader(req);
 
   if (route === 'GET /api/me') return send(res, 200, { user: user ? publicUser(user) : null });
 
@@ -212,17 +219,18 @@ async function api(req, res, route) {
       const u = db.users[key];
       if (!u || !checkPassword(password, u.pw)) return send(res, 401, { error: 'Username oder Passwort falsch.' });
     }
-    createSession(res, key); save();
-    return send(res, 200, { user: publicUser(db.users[key]) });
+    const token = createSession(key); save();
+    return send(res, 200, { user: publicUser(db.users[key]), token });
   }
 
   if (route === 'POST /api/logout') {
-    if (cookies.sid) delete db.sessions[cookies.sid];
-    res.setHeader('Set-Cookie', 'sid=; HttpOnly; Path=/; Max-Age=0'); save();
-    return send(res, 200, { ok: true });
+    const tok = bearer(req);
+    if (tok) delete db.sessions[tok];
+    save();
+    return send(res, 200, { ok: true, token: null });
   }
 
-  if (route === 'GET /api/today') return send(res, 200, todayPayload(user, cookies.gid));
+  if (route === 'GET /api/today') return send(res, 200, todayPayload(user, gidIn));
 
   if (route === 'POST /api/answer') {
     const b = await readBody(req);
@@ -254,20 +262,19 @@ async function api(req, res, route) {
     if (!USER_RE.test(name)) return send(res, 400, { error: 'Name: 3–20 Zeichen, nur Buchstaben, Zahlen, _ . -' });
     if (db.users[name.toLowerCase()]) return send(res, 409, { error: 'Dieser Name gehört zu einem Account. Bitte einloggen oder anderen Namen wählen.' });
     if (city.length < 2) return send(res, 400, { error: 'Bitte gib eine Stadt an.' });
-    let gid = cookies.gid;
+    let gid = gidIn;
     if (gid && db.answers.some((a) => a.date === date && a.guestId === gid)) return send(res, 409, { error: 'Du hast heute schon geantwortet.' });
-    if (!gid || !/^[a-f0-9]{32}$/.test(gid)) gid = crypto.randomBytes(16).toString('hex');
-    res.setHeader('Set-Cookie', `gid=${gid}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`);
+    if (!gid) gid = crypto.randomBytes(16).toString('hex');
     db.answers.push({ date, qid: q.id, answer, guestId: gid, name, city, ts: Date.now() });
     save();
-    return send(res, 200, todayPayload(null, gid));
+    return send(res, 200, { ...todayPayload(null, gid), guestId: gid });
   }
 
   // Stadt-Abfrage: wie viele haben in Stadt X dieselbe Antwort wie ich gegeben?
   if (route === 'GET /api/city') {
     const date = today();
     const answers = db.answers.filter((a) => a.date === date);
-    const mine = answers.find((a) => (user && a.user === user.username.toLowerCase()) || (!user && cookies.gid && a.guestId === cookies.gid));
+    const mine = answers.find((a) => (user && a.user === user.username.toLowerCase()) || (!user && gidIn && a.guestId === gidIn));
     if (!mine) return send(res, 403, { error: 'Beantworte zuerst die heutige Frage.' });
     const n = (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
     const name = clean(new URL(req.url, 'http://x').searchParams.get('name'), 40);
