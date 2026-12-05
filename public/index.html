@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>DailyMaily – die Tagesfrage</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo"><img src="/logo.svg" alt="" width="36" height="36"><div><div class="brand">Daily<span>Maily</span></div><div class="tagline">deine Tagesfrage</div></div></div>
+    <div id="userbox"></div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="today" class="active">Heute</button>
+    <button data-tab="leaderboard">Rangliste</button>
+    <button data-tab="profile">Profil</button>
+  </nav>
+
+  <main>
+    <!-- HEUTE -->
+    <section id="tab-today" class="tab active">
+      <div id="guest-fields" class="card hidden">
+        <h2>Wer bist du?</h2>
+        <p class="hint">Antworte als Gast mit Name und Stadt – oder <a href="#" data-open="register">erstelle einen Account</a> für Streaks, Punkte &amp; Abzeichen 🔥 (ohne E-Mail).</p>
+        <div class="row">
+          <input id="guest-name" placeholder="Name (z.B. Peter87)" maxlength="20" autocomplete="nickname">
+          <input id="guest-city" placeholder="Stadt" maxlength="40">
+        </div>
+        <div class="row">
+          <button class="primary" data-open="register">Account erstellen</button>
+          <button class="ghost" data-open="login">Einloggen</button>
+        </div>
+      </div>
+
+      <div class="card question-card">
+        <div class="date" id="q-date"></div>
+        <div class="q-emoji" id="q-emoji"></div>
+        <h1 id="q-text">Lade…</h1>
+        <div class="meta"><span id="q-total"></span> · neue Frage in <span id="q-timer"></span></div>
+      </div>
+
+      <div id="answer-area" class="card hidden">
+        <div id="options" class="options"></div>
+        <form id="text-form" class="hidden">
+          <input id="text-answer" maxlength="40" placeholder="Oder eigene Antwort eintippen…">
+        </form>
+        <button id="submit-btn" class="primary" disabled>Antwort abschicken</button>
+        <div class="error" id="answer-error"></div>
+      </div>
+
+      <div id="result-area" class="hidden">
+        <div id="reward" class="card reward hidden"></div>
+
+        <div class="card same-card">
+          <div class="label">Deine Antwort</div>
+          <div class="my-answer" id="my-answer"></div>
+          <div class="same-big" id="same-big"></div>
+          <div class="same-sub" id="same-sub"></div>
+          <div class="same-city" id="same-city"></div>
+        </div>
+
+        <div class="card">
+          <h2>Stadt-Abfrage</h2>
+          <p class="hint">Wie viele Leute haben in einer bestimmten Stadt dasselbe geantwortet wie du?</p>
+          <form id="city-form" class="row">
+            <input id="city-input" list="city-list" placeholder="Stadt, z.B. Graz" maxlength="40" autocomplete="off">
+            <button class="primary" type="submit" id="city-btn">Nachschauen</button>
+          </form>
+          <datalist id="city-list"></datalist>
+          <div id="city-result" class="city-result"></div>
+        </div>
+
+        <div class="card">
+          <h2>So hat die Community geantwortet</h2>
+          <div id="stats"></div>
+        </div>
+
+        <div class="card">
+          <h2>Live-Feed</h2>
+          <ul id="feed" class="feed"></ul>
+        </div>
+      </div>
+
+      <div class="card" id="cities-card">
+        <h2>Aktivste Städte heute</h2>
+        <ul id="cities" class="simple-list"></ul>
+      </div>
+    </section>
+
+    <!-- RANGLISTE -->
+    <section id="tab-leaderboard" class="tab">
+      <div class="card">
+        <div class="seg"><button data-board="byStreak" class="active">🔥 Streak</button><button data-board="byPoints">⭐ Punkte</button></div>
+        <ol id="board" class="board"></ol>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section id="tab-profile" class="tab">
+      <div id="profile-guest" class="card">
+        <h2>Noch kein Account?</h2>
+        <p class="hint">Mit Account sammelst du Streaks, Punkte, Level und Abzeichen und landest in der Rangliste. Keine E-Mail nötig.</p>
+        <button class="primary" data-open="register">Account erstellen</button>
+        <button class="ghost" data-open="login">Einloggen</button>
+      </div>
+      <div id="profile-user" class="hidden">
+        <div class="card profile-head">
+          <div class="avatar" id="p-avatar"></div>
+          <div>
+            <div class="p-name" id="p-name"></div>
+            <div class="p-city" id="p-city"></div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="card stat"><div class="num" id="p-streak"></div><div>Streak 🔥</div></div>
+          <div class="card stat"><div class="num" id="p-best"></div><div>Bester Streak</div></div>
+          <div class="card stat"><div class="num" id="p-points"></div><div>Punkte ⭐</div></div>
+          <div class="card stat"><div class="num" id="p-level"></div><div>Level</div></div>
+        </div>
+        <div class="card">
+          <h2>Level-Fortschritt</h2>
+          <div class="bar"><div class="fill" id="p-levelbar"></div></div>
+          <div class="hint" id="p-levelhint"></div>
+        </div>
+        <div class="card">
+          <h2>Abzeichen</h2>
+          <div class="badges" id="p-badges"></div>
+        </div>
+        <div class="card">
+          <h2>Deine letzten Antworten</h2>
+          <ul id="p-history" class="feed"></ul>
+        </div>
+        <button class="ghost wide" id="logout-btn">Ausloggen</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login / Registrierung -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" id="modal-close">×</button>
+      <h2 id="modal-title"></h2>
+      <form id="auth-form">
+        <input id="a-username" placeholder="Username" maxlength="20" autocomplete="username" required>
+        <input id="a-city" placeholder="Stadt" maxlength="40">
+        <input id="a-password" type="password" placeholder="Passwort (min. 6 Zeichen)" autocomplete="current-password" required>
+        <button class="primary" type="submit" id="auth-submit"></button>
+        <div class="error" id="auth-error"></div>
+      </form>
+      <p class="hint center" id="auth-switch"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

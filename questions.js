@@ -1,0 +1,30 @@
+// Fragenpool. type "choice" = Auswahl, "text" = kurze Freitext-Antwort (max. 40 Zeichen)
+const FARBEN = ['Schwarz', 'Weiß', 'Grau', 'Blau', 'Rot', 'Grün', 'Gelb', 'Braun', 'Beige', 'Bunt/gemustert'];
+
+module.exports = [
+  { id: 'hose', text: 'Welche Farbe hat deine Hose heute?', emoji: '👖', type: 'choice', options: [...FARBEN, 'Keine Hose 👀'] },
+  { id: 'shirt', text: 'Welche Farbe hat dein Oberteil heute?', emoji: '👕', type: 'choice', options: FARBEN },
+  { id: 'socken', text: 'Welche Farbe haben deine Socken heute?', emoji: '🧦', type: 'choice', options: [...FARBEN, 'Keine Socken'] },
+  { id: 'schuhe', text: 'Was hast du heute an den Füßen?', emoji: '👟', type: 'choice', options: ['Sneaker', 'Stiefel', 'Hausschuhe', 'Barfuß', 'Business-Schuhe', 'Sandalen', 'Sportschuhe'] },
+  { id: 'kopf', text: 'Was trägst du heute auf dem Kopf?', emoji: '🧢', type: 'choice', options: ['Nichts', 'Kappe', 'Haube/Mütze', 'Kapuze', 'Kopfhörer', 'Hut'] },
+  { id: 'jacke', text: 'Welche Jacke hattest du heute an?', emoji: '🧥', type: 'choice', options: ['Keine', 'Winterjacke', 'Hoodie', 'Lederjacke', 'Regenjacke', 'Sakko/Blazer', 'Fleece'] },
+  { id: 'fruehstueck', text: 'Was gab es heute zum Frühstück?', emoji: '🥐', type: 'choice', options: ['Nichts', 'Nur Kaffee', 'Gebäck/Semmel', 'Müsli', 'Eier', 'Obst', 'Süßes', 'Etwas Warmes'] },
+  { id: 'getraenk', text: 'Was war dein erstes Getränk heute?', emoji: '☕', type: 'choice', options: ['Kaffee', 'Tee', 'Wasser', 'Energy Drink', 'Saft', 'Milch/Kakao', 'Cola/Limo'] },
+  { id: 'laune', text: 'Wie ist deine Laune heute?', emoji: '😄', type: 'choice', options: ['Top 🔥', 'Gut 🙂', 'Geht so 😐', 'Müde 😴', 'Gestresst 😤', 'Mies 🌧️'] },
+  { id: 'schlaf', text: 'Wie viele Stunden hast du letzte Nacht geschlafen?', emoji: '🛏️', type: 'choice', options: ['Unter 5', '5–6', '6–7', '7–8', '8–9', 'Über 9'] },
+  { id: 'wetter', text: 'Wie ist das Wetter gerade bei dir?', emoji: '🌤️', type: 'choice', options: ['Sonnig', 'Bewölkt', 'Regen', 'Schnee', 'Nebel', 'Windig', 'Gewitter'] },
+  { id: 'weg', text: 'Wie bist du heute hauptsächlich unterwegs gewesen?', emoji: '🚲', type: 'choice', options: ['Zu Fuß', 'Rad/Scooter', 'Öffis', 'Auto', 'Gar nicht – daheim', 'Motorrad'] },
+  { id: 'musik', text: 'Welche Musik lief heute bei dir?', emoji: '🎧', type: 'choice', options: ['Techno/House', 'Hip-Hop/Rap', 'Pop', 'Rock/Metal', 'Austropop/Schlager', 'Klassik/Jazz', 'Keine'] },
+  { id: 'handy', text: 'Wie viel Akku hat dein Handy gerade?', emoji: '🔋', type: 'choice', options: ['Unter 10 %', '10–30 %', '30–60 %', '60–90 %', 'Über 90 %', 'Hängt am Ladekabel'] },
+  { id: 'mittag', text: 'Was gab/gibt es heute zu Mittag?', emoji: '🍝', type: 'choice', options: ['Pasta', 'Pizza', 'Schnitzel/Fleisch', 'Salat', 'Asiatisch', 'Döner/Kebab', 'Burger', 'Nix'] },
+  { id: 'brille', text: 'Brille, Kontaktlinsen oder nichts?', emoji: '👓', type: 'choice', options: ['Brille', 'Kontaktlinsen', 'Sonnenbrille', 'Nichts'] },
+  { id: 'farbe_lieb', text: 'Welche Farbe dominiert dein heutiges Outfit?', emoji: '🎨', type: 'choice', options: FARBEN },
+  { id: 'sport', text: 'Hast du heute Sport gemacht?', emoji: '🏋️', type: 'choice', options: ['Ja, Gym', 'Ja, Laufen', 'Ja, anderes', 'Nur Spaziergang', 'Nein', 'Kommt noch'] },
+  { id: 'aufstehen', text: 'Wann bist du heute aufgestanden?', emoji: '⏰', type: 'choice', options: ['Vor 6', '6–7', '7–8', '8–9', '9–11', 'Nach 11'] },
+  { id: 'serie', text: 'Welche Serie oder welches Video schaust du gerade?', emoji: '📺', type: 'text' },
+  { id: 'emoji_tag', text: 'Beschreib deinen Tag mit einem Wort.', emoji: '💬', type: 'text' },
+  { id: 'snack', text: 'Was war dein letzter Snack?', emoji: '🍫', type: 'text' },
+  { id: 'tasche', text: 'Was hast du heute dabei?', emoji: '🎒', type: 'choice', options: ['Rucksack', 'Umhängetasche', 'Nur Hosentaschen', 'Sporttasche', 'Laptoptasche', 'Nichts – daheim'] },
+  { id: 'schmuck', text: 'Trägst du heute Uhr oder Schmuck?', emoji: '⌚', type: 'choice', options: ['Smartwatch', 'Normale Uhr', 'Schmuck', 'Uhr und Schmuck', 'Nichts'] },
+  { id: 'haare', text: 'Wie sitzen deine Haare heute?', emoji: '💇', type: 'choice', options: ['Perfekt', 'Okay', 'Chaos', 'Versteckt unter Mütze', 'Keine Haare 😎'] },
+];

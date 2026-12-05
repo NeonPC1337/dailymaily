@@ -1,0 +1,17 @@
+{
+  "name": "dailymaily",
+  "version": "1.0.0",
+  "description": "DailyMaily – jeden Tag eine zufällige Frage beantworten, mit Streaks, Punkten und Abzeichen",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NeonPC1337/dailymaily.git"
+  }
+}

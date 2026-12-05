@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DailyMaily Logo">
+  <defs>
+    <linearGradient id="dm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6a3d"/>
+      <stop offset="1" stop-color="#ffb03d"/>
+    </linearGradient>
+  </defs>
+  <!-- Hintergrund -->
+  <rect width="64" height="64" rx="16" fill="url(#dm-bg)"/>
+  <!-- aufgehende Sonne hinter dem Brief = "Daily" -->
+  <g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9">
+    <line x1="32" y1="7" x2="32" y2="11.5"/>
+    <line x1="17.5" y1="13" x2="20.5" y2="16.2"/>
+    <line x1="46.5" y1="13" x2="43.5" y2="16.2"/>
+  </g>
+  <circle cx="32" cy="26" r="9" fill="#fff4e6"/>
+  <!-- Briefumschlag = "Maily" -->
+  <rect x="13" y="24" width="38" height="27" rx="5" fill="#fff"/>
+  <path d="M15 27 L32 39 L49 27" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Fragezeichen-Badge = Tagesfrage -->
+  <circle cx="49" cy="47" r="10" fill="#16171b" stroke="#fff" stroke-width="2.5"/>
+  <path d="M45.6 44.2 a3.6 3.6 0 1 1 5 3.3 c-1.1 .5 -1.6 1.1 -1.6 2.3" fill="none" stroke="#ffb03d" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="49" cy="53.2" r="1.5" fill="#ffb03d"/>
+</svg>
