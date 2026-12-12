@@ -53,7 +53,7 @@ class TodayFlowUiTest {
         rule.onNodeWithText("📍 In Wien: 1 andere Person hat", substring = true).assertExists()
         rule.onNodeWithText("So hat die Community geantwortet").performScrollTo().assertExists()
         rule.onNodeWithText("Live-Feed").performScrollTo().assertExists()
-        rule.onNodeWithText("🔥 Streak sichern").performScrollTo().assertExists()
+        rule.onNodeWithText("🔥 Sichere deinen Streak – dauert 10 Sekunden").performScrollTo().assertExists()
     }
 
     @Test fun ownAnswer_replacesSelection() {
