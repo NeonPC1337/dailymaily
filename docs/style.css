@@ -201,6 +201,10 @@ input:focus { outline: none; border: 2px solid var(--c-ink); background: var(--c
 .badge.locked { color: var(--c-muted); }
 .badge.locked .ico { filter: grayscale(1); opacity: .3; }
 
+/* ---------- Demo-Hinweis ---------- */
+.demo-note { margin: 0 0 var(--s-card-gap); background: var(--c-gold-soft); color: var(--c-ink); border-radius: var(--r-card-s); padding: 10px 14px; font-size: var(--t-caption-size); line-height: var(--t-caption-line); font-weight: 600; }
+.demo-note b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--c-gold); color: var(--c-on-gold); font-weight: 800; }
+
 /* ---------- Fußzeile ---------- */
 .foot { display: flex; justify-content: space-between; gap: var(--s-s); margin-top: var(--s-xxxl); font-size: var(--t-caption-size); font-weight: 700; color: var(--c-muted); }
 

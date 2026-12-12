@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "sync-worker": "node tools/sync-worker.js",
-    "design": "node tools/tokens-to-css.js"
+    "design": "node tools/tokens-to-css.js",
+    "fragen": "node tools/sync-fragen.js"
   },
   "engines": {
     "node": ">=18"

@@ -1,0 +1,428 @@
+# DailyMaily – Tagesfragen (Vorlage für shared/fragen.txt im Repo)
+# Format: Emoji | Frage | Antwort1; Antwort2; ...   (Antwortfeld leer = nur Freitext)
+# Eine Frage pro Zeile, höchstens 365 Fragen. Zeilen mit # werden ignoriert.
+# Dev: die 25 vorhandenen Fragen aus dem Code hierher übernehmen, dann auf 365 auffüllen.
+
+👖 | Welche Farbe hat deine Hose heute? | Blau; Schwarz; Grau; Beige; Weiß; Bunt
+☕ | Was hast du heute als Erstes getrunken? | Kaffee; Tee; Wasser; Saft; Kakao; Nichts
+🍳 | Was gab es heute zum Frühstück? | Brot/Semmel; Müsli; Eier; Obst; Nur Kaffee; Nichts
+😊 | Wie ist deine Laune gerade? | Super; Gut; Geht so; Müde; Gestresst
+🌦️ | Wie ist das Wetter bei dir? | Sonnig; Bewölkt; Regen; Schnee; Nebel; Windig
+🎧 | Was hörst du heute am meisten? | Pop; Techno; Rock; Hip-Hop; Podcast; Nichts
+🚶 | Wie bist du heute unterwegs? | Zu Fuß; Rad; Öffis; Auto; Gar nicht
+⏰ | Wann bist du heute aufgestanden? | Vor 6 Uhr; 6–7 Uhr; 7–8 Uhr; 8–9 Uhr; Später
+🍝 | Was gibt es heute zu Mittag? | Fleisch; Vegetarisch; Pizza/Pasta; Salat; Weiß ich noch nicht
+📱 | Welche App hast du heute als Erstes geöffnet? | WhatsApp; Instagram; TikTok; Nachrichten; Mail; Wetter
+🧦 | Welche Farbe haben deine Socken? | Schwarz; Weiß; Grau; Bunt; Keine Socken
+🛏️ | Wie gut hast du geschlafen? | Sehr gut; Gut; Geht so; Schlecht
+🍫 | Süß oder salzig heute? | Süß; Salzig; Beides; Keins von beiden
+📺 | Was schaust du heute Abend? | Serie; Film; YouTube; Sport; Nichts
+🏃 | Hast du dich heute bewegt? | Sport gemacht; Spaziergang; Nur Alltag; Noch nicht
+💬 | Beschreib deinen Tag mit einem Wort |
+
+# ============================================================
+# Fragen-Vorschläge Marketing · Stand 12.12.2026 · 336 Fragen in Paketen à 50
+# Gemischt nach Themen. Saisonfragen haben "# Saison: …" in der Zeile darüber.
+# Keine Fragen zu Gesundheit, Politik, Religion oder Geld.
+# Zusammen mit den ~29 vorhandenen Fragen (questions.js + oben) ergibt das 365.
+# ============================================================
+
+# ----- Paket 1 (50 Fragen) -----
+🧆 | Falafel: kennst du's? | Lieb ich; Okay; Nicht so; Nie probiert
+🥘 | Was wäre dein perfektes Abendessen? | Pasta; Schnitzel; Sushi; Burger; Curry; Suppe
+🍃 | Wie riecht es gerade bei dir? | Kaffee; Essen; Frische Luft; Parfum; Nach nichts
+📮 | Wie oft kommt bei dir echte Post? | Täglich; Manchmal; Nur Werbung; Selten
+# Saison: Winter
+🧣 | Schal heute? | Ja; Nein; Rollkragen; Hoodie reicht
+✨ | Was war heute dein kleiner Erfolg? |
+🚶‍♂️ | Kaffee to go oder im Sitzen? | To go; Im Sitzen; Daheim; Kein Kaffee
+🏔️ | Berge oder Meer? | Berge; Meer; See; Stadt; Daheim
+🍞 | Welches Brot? | Schwarzbrot; Weißbrot; Vollkorn; Toast; Kornspitz; Kein Brot
+📝 | Hast du heute etwas mit der Hand geschrieben? | Ja, viel; Einkaufsliste; Unterschrift; Nein
+💇 | Welche Frisur trägst du heute? | Offen; Zopf; Dutt; Kurz; Mütze drauf; Glatze
+🧮 | Rechnest du im Kopf oder am Handy? | Kopf; Handy; Papier; Lass rechnen
+🎬 | Welches Filmgenre heute Abend? | Komödie; Action; Horror; Thriller; Doku; Animation
+🎞️ | Welches Videoformat schaust du am liebsten? | Kurze Clips; Lange Videos; Livestreams; Serien; Filme
+🎨 | Welche Farbe hat dein Handy? | Schwarz; Weiß; Silber; Blau; Bunt; Andere
+🏓 | Tischtennis oder Badminton? | Tischtennis; Badminton; Tennis; Squash; Keins
+📅 | Wie voll ist dein Kalender heute? | Leer; Entspannt; Gut gefüllt; Übervoll
+🎒 | Rucksack auf einer oder zwei Schultern? | Eine; Zwei; Kein Rucksack; Je nach Gewicht
+👕 | Hat dein Oberteil heute einen Aufdruck? | Ja, Logo; Ja, Spruch; Ja, Motiv; Nein
+📚 | Liest du gerade ein Buch? | Ja, Roman; Ja, Sachbuch; Comic/Manga; Hörbuch; Nein
+🚗 | Welche Farbe hatte das letzte Auto, das du gesehen hast? | Weiß; Schwarz; Grau/Silber; Blau; Rot; Andere
+🛒 | Wo warst du zuletzt einkaufen? | Supermarkt; Diskonter; Bäckerei; Markt; Online; Drogerie
+🧅 | Wie viele Schichten trägst du gerade? | Eine; Zwei; Drei; Vier oder mehr; Zwiebel-Look
+🐱 | Welches Haustier hättest du gern? | Hund; Katze; Hase; Fisch; Vogel; Keins
+🌄 | Schaust du heute in den Himmel? | Schon passiert; Gleich; Nein; Ist grau
+🥇 | Was für ein Wettkampftyp bist du? | Muss gewinnen; Spaß zählt; Lieber zuschauen; Kommt drauf an
+🤔 | Wie entscheidungsfreudig bist du heute? | Sehr; Geht so; Gar nicht; Frag mich morgen
+📷 | Fotografieren oder fotografiert werden? | Fotografieren; Fotografiert werden; Beides; Weder noch
+🥞 | Palatschinken: womit? | Marmelade; Nutella; Topfen; Zimt-Zucker; Pikant
+🚂 | Zug oder Auto für Ausflüge? | Zug; Auto; Bus; Rad; Gar nicht
+🍬 | Lieblingsnascherei? | Gummibärli; Schokolade; Chips; Lakritz; Kaugummi; Keine
+🌂 | Welche Farbe hat dein Schirm? | Schwarz; Bunt; Durchsichtig; Gemustert; Kein Schirm
+🍂 | Lieblingsjahreszeit? | Frühling; Sommer; Herbst; Winter
+🐦 | Welches Tier hast du heute zuerst gesehen? | Hund; Katze; Vogel; Taube; Insekt; Keins
+📻 | Welches Radio läuft bei dir? | Ö3; FM4; Ö1; Lokalradio; Kein Radio
+🔤 | Welches Wort hast du heute am öftesten gesagt? |
+# Saison: Ostern
+🥚 | Eierpecken: gewinnst du? | Immer; Manchmal; Nie; Mach ich nicht
+🦥 | Welches Tier beschreibt dich heute? | Faultier; Eule; Hund; Katze; Löwe; Biene
+🗒️ | Wo steht deine To-do-Liste? | Auf Papier; Im Handy; Im Kopf; Keine
+🌡️ | Wie warm ist es in deinem Zimmer? | Unter 19 °C; 19–21 °C; 21–23 °C; Über 23 °C; Keine Ahnung
+🛏️ | Wie viele Polster hast du im Bett? | 1; 2; 3–4; 5 oder mehr; Keinen
+😆 | Hast du heute schon gelacht? | Ja, viel; Ein bisschen; Noch nicht; Gleich 😄
+🥔 | Erdäpfel: wie am liebsten? | Pommes; Püree; Bratkartoffeln; Salat; Gekocht; Rösti
+🎦 | Kino oder Streaming? | Kino; Streaming; Beides; Keins
+🛴 | Bist du schon E-Scooter gefahren? | Oft; Ein paar Mal; Einmal; Nie
+🎈 | Was macht dir heute gute Laune? | Musik; Wetter; Menschen; Essen; Tiere; Nichts
+📼 | Welches Jahrzehnt hat die beste Musik? | 70er; 80er; 90er; 2000er; 2010er; Jetzt
+# Saison: Winter
+🧤 | Trägst du heute Handschuhe? | Ja; Nein; Vergessen; Brauch ich nicht
+⌚ | Wie oft schaust du heute auf die Uhr? | Ständig; Oft; Selten; Hab keine Uhr
+🌈 | Welche Farbe hat dein Tag? | Gelb; Blau; Grau; Rot; Grün; Bunt
+
+# ----- Paket 2 (50 Fragen) -----
+🃏 | Welches Kartenspiel kannst du? | Schnapsen; Uno; Rommé; Watten; Solitaire; Keins
+# Saison: Sommer
+🦟 | Wer nervt im Sommer am meisten? | Gelsen; Wespen; Fliegen; Spinnen; Keiner
+🥐 | Wo frühstückst du heute? | Daheim; Unterwegs; In der Arbeit; Gar nicht
+# Saison: Sommer
+🏊 | Freibad, See oder Meer? | Freibad; See; Meer; Therme; Nichts davon
+🤳 | Selfie heute? | Ja; Mehrere; Nein; Nie
+🗺️ | Wo würdest du gern wohnen? | Großstadt; Kleinstadt; Land; Am Meer; In den Bergen; Wo ich bin
+🧶 | Socken im Bett? | Immer; Im Winter; Nie; Nur Kuschelsocken
+🖊️ | Welche Kuli-Farbe nimmst du? | Blau; Schwarz; Rot; Grün; Bleistift
+💿 | Auf welchem Gerät läuft Musik am meisten? | Handy; Lautsprecher; Auto; PC; Plattenspieler
+🎳 | Bowling, Minigolf oder Billard? | Bowling; Minigolf; Billard; Darts; Keins
+⏩ | Prokrastinierst du gerade? | Ja; Ein bisschen; Nein; Später vielleicht
+🪒 | Wie oft schaust du aufs Handy, bevor du aufstehst? | Gar nicht; Kurz; Lange; Außer Reichweite
+🥒 | Essiggurkerl: ja oder nein? | Ja!; Nur im Burger; Nein; Nur Salzgurken
+🎁 | Schenken oder beschenkt werden? | Schenken; Beschenkt werden; Beides; Keins
+# Saison: Dezember
+🫕 | Was gibt's zu Silvester zu essen? | Raclette; Fondue; Würstel; Buffet; Nix Besonderes
+🍔 | Burger, Döner oder Pizza? | Burger; Döner; Pizza; Nichts davon
+🛗 | Lift oder Stiege? | Lift; Stiege; Rolltreppe; Je nach Laune
+🌪️ | Wie windig ist es bei dir? | Windstill; Leichte Brise; Windig; Stürmisch
+🏟️ | Stadion oder Sofa? | Stadion; Sofa; Sportbar; Gar nicht
+🎸 | Welches Instrument würdest du gern lernen? | Gitarre; Klavier; Schlagzeug; Geige; DJ-Pult; Keines
+⛺ | Camping: wie? | Zelt; Wohnmobil; Glamping; Nie im Leben
+💤 | Wie oft hast du heute Schlummern gedrückt? | 0; 1; 2–3; 4 oder mehr; Kein Wecker
+👞 | Welche Farbe haben deine Schuhe heute? | Weiß; Schwarz; Grau; Braun; Bunt; Keine Schuhe
+🔋 | Wann lädst du dein Handy? | In der Nacht; Wenn es leer ist; Ständig; Powerbank
+⚽ | Hast du heute Sport geschaut? | Fußball; Wintersport; Tennis; Anderes; Nein
+🥜 | Welche Nuss? | Erdnuss; Haselnuss; Walnuss; Cashew; Mandel; Keine
+🖋️ | Wie sieht deine Unterschrift aus? | Schön; Okay; Krakel; Nur Initialen
+🖱️ | Maus oder Touchpad? | Maus; Touchpad; Touchscreen; Trackball
+🦉 | Morgenmensch oder Nachteule? | Morgenmensch; Nachteule; Dazwischen; Immer müde
+# Saison: Winter
+☃️ | Schneemann oder Schneeballschlacht? | Schneemann; Schneeballschlacht; Beides; Ich bleib drinnen
+💭 | Was war dein erster Gedanke heute? |
+🌳 | Warst du heute schon draußen? | Ja, lange; Kurz; Nur am Weg; Noch nicht
+🎯 | Was ist dein Plan für heute Abend? | Daheim chillen; Freunde treffen; Sport; Arbeiten/Lernen; Ausgehen; Noch offen
+🌜 | Was machst du als Letztes vor dem Schlafen? | Handy; Lesen; Serie; Zähneputzen; Musik; Einschlafen
+🛋️ | Wo sitzt du gerade? | Sofa; Schreibtisch; Bett; Öffis; Auto; Ich stehe
+🔭 | Weltraum oder Tiefsee? | Weltraum; Tiefsee; Beides; Keins
+🧢 | Kappe: Schirm wohin? | Vorne; Hinten; Seitlich; Keine Kappe
+🥄 | Welche Mehlspeise kannst du selbst? | Kaiserschmarrn; Palatschinken; Gugelhupf; Strudel; Muffins; Keine
+🧲 | Was wärst du lieber? | Erfinder/in; Entdecker/in; Künstler/in; Sportler/in; Koch/Köchin
+# Saison: Winter
+🛷 | Wann warst du zuletzt rodeln? | Diesen Winter; Letzten Winter; Länger her; Nie
+🥨 | Salzstangerl oder Brezel? | Salzstangerl; Brezel; Beides; Keins
+✈️ | Wohin würdest du heute am liebsten reisen? | Strand; Berge; Großstadt; Skandinavien; Asien; Daheim bleiben
+🧑‍🍳 | Was kochst du am besten? | Pasta; Schnitzel; Eierspeis; Curry; Kuchen; Nix
+⏰ | Wie pünktlich bist du heute? | Zu früh; Pünktlich; Knapp; Zu spät; Welcher Termin?
+# Saison: Sommer
+🍖 | Was kommt bei dir auf den Grill? | Würstel; Steak; Gemüse; Halloumi; Maiskolben; Fisch
+# Saison: Herbst
+🌫️ | Wie dicht ist der Nebel heute? | Dicht; Leicht; Keiner; Weiß nicht
+📞 | Mit wem hast du heute zuletzt telefoniert? | Familie; Freunde; Arbeit; Niemand; Hotline
+🎊 | Magst du Überraschungen? | Liebe sie; Okay; Lieber nicht; Hasse sie
+🦆 | Fütterst du Enten? | Manchmal; Früher; Nie; Darf man nicht!
+🔕 | Ist dein Handy gerade lautlos? | Ja; Nein; Nur Vibration; Nicht stören
+
+# ----- Paket 3 (50 Fragen) -----
+📊 | Welche Plattform hast du heute am längsten genutzt? | YouTube; Instagram; TikTok; WhatsApp; Netflix; Keine
+🐶 | Hund oder Katze? | Hund; Katze; Beides; Keins; Anderes Tier
+🌭 | Würstelstand: was nimmst du? | Käsekrainer; Bratwurst; Frankfurter; Leberkäse; Hot Dog; Nichts
+🚀 | Würdest du ins All fliegen? | Sofort; Vielleicht; Nur zum Mond; Nie im Leben
+🍰 | Kaffeehaus: was bestellst du? | Melange; Verlängerter; Einspänner; Kakao; Tee; Mehlspeise
+# Saison: Frühling
+🌷 | Hast du heute schon Frühling gespürt? | Ja!; Ein bisschen; Noch nicht; Zu kalt
+👔 | Wie schick bist du heute angezogen? | Jogginghose; Lässig; Smart Casual; Schick; Arbeitskleidung
+🌐 | Welchen Browser nutzt du? | Chrome; Safari; Firefox; Edge; Anderer
+🙌 | Worauf freust du dich heute? | Essen; Freunde; Feierabend; Schlaf; Serie; Sport
+🚿 | Duschst du morgens oder abends? | Morgens; Abends; Beides; Unterschiedlich
+🍴 | Was isst du zuerst? | Beilage; Hauptsache; Gemüse; Alles gemischt
+👗 | Lieblingsmuster? | Uni; Streifen; Karo; Punkte; Blumen; Tarnmuster
+🎲 | Lieblings-Brettspiel? | Monopoly; Activity; Mensch ärgere dich; Siedler; Scrabble; Keins
+🔮 | Wie wird der Rest deines Tages? | Super; Gut; Okay; Anstrengend; Keine Ahnung
+🕰️ | Welche Tageszeit ist bei dir gerade? | Früh morgens; Vormittag; Mittag; Nachmittag; Abend; Nacht
+🥤 | Cola oder Almdudler? | Cola; Almdudler; Spezi; Wasser; Nichts
+👂 | Was hörst du gerade draußen? | Verkehr; Vögel; Menschen; Baustelle; Regen; Stille
+🍦 | Welche Eissorte nimmst du? | Vanille; Schoko; Erdbeere; Stracciatella; Pistazie; Zitrone
+✅ | Wie viel hast du heute schon erledigt? | Alles; Das meiste; Die Hälfte; Wenig; Nichts
+🛍️ | Was hast du zuletzt gekauft? | Essen; Kleidung; Technik; Haushalt; Geschenk; Nichts
+🥳 | Große Party oder kleine Runde? | Große Party; Kleine Runde; Zu zweit; Allein
+🎧 | Welche Kopfhörer nutzt du? | In-Ear; Over-Ear; Mit Kabel; Lautsprecher; Keine
+🌯 | Wraps oder Sandwich? | Wrap; Sandwich; Toast; Weckerl
+🔥 | Was motiviert dich heute? | Freunde; Musik; Kaffee; Feierabend; Wochenende; Nichts
+🌲 | Wald oder Wiese? | Wald; Wiese; Beides; Beton
+🍦 | Wo gibt's das beste Eis in deiner Stadt? |
+🥢 | Kannst du mit Stäbchen essen? | Ja, perfekt; So halb; Nein; Lieber Gabel
+🎤 | Karaoke: was singst du? | Pop; Schlager; Rock; Rap; Nie im Leben
+👽 | Gibt es Außerirdische? | Ja; Nein; Vielleicht; Bin selbst einer
+🥪 | Was hast du heute an Jause mit? | Brot/Weckerl; Nur Snacks; Obst; Nichts; Kaufe was
+🗼 | Welche Stadt willst du als Nächstes sehen? |
+# Saison: Fasching
+🍩 | Krapfen: welche Füllung? | Marille; Vanille; Schoko; Ohne; Kein Krapfen
+🫖 | Teebeutel drin lassen? | Ja; Nein; Kurz; Trink keinen Tee
+🧊 | Wie trinkst du Kaffee? | Schwarz; Mit Milch; Mit Zucker; Melange; Gar nicht
+🍕 | Pizza: Rand essen? | Immer; Manchmal; Nie; Nur mit Dip
+# Saison: Dezember
+🎆 | Wo feierst du Silvester? | Daheim; Bei Freunden; Party; Draußen; Ich schlafe
+🗣️ | Wie gesprächig bist du heute? | Sehr; Normal; Wenig; Lass mich 😅
+🏘️ | Kennst du deine Nachbarn? | Alle; Ein paar; Vom Sehen; Gar nicht
+⏲️ | Wie lange brauchst du morgens im Bad? | Unter 10 Min.; 10–20 Min.; 20–40 Min.; Länger
+⭐ | Wann hast du zuletzt Sterne geschaut? | Heute; Diese Woche; Länger her; Zu viel Stadtlicht
+🦄 | Welches Fabelwesen wärst du? | Einhorn; Drache; Phönix; Meerjungfrau; Troll; Yeti
+🗓️ | Welcher Wochentag ist dein Lieblingstag? | Montag; Mittwoch; Freitag; Samstag; Sonntag; Jeder
+🍊 | Orangensaft mit oder ohne Fruchtfleisch? | Mit; Ohne; Egal; Kein O-Saft
+💐 | Hast du heute ein Kompliment verteilt? | Ja; Bekommen; Beides; Noch nicht
+🔊 | Wie laut ist es gerade um dich? | Ganz still; Leise; Normal; Laut; Sehr laut
+⛅ | Hast du heute die Wetter-App geöffnet? | Ja; Mehrmals; Nein; Ich schau raus
+# Saison: Dezember
+🗓️ | Welcher Adventkalender hängt bei dir? | Schoko; Selbstgemacht; Kosmetik; Spielzeug; Keiner
+🚌 | Dein Lieblingsplatz in den Öffis? | Fenster; Gang; Stehen; Ganz hinten; Fahr keine Öffis
+😂 | Worüber hast du zuletzt gelacht? |
+🪑 | Wo isst du heute zu Mittag? | Am Tisch; Am Schreibtisch; Unterwegs; Am Sofa; Gar nicht
+
+# ----- Paket 4 (50 Fragen) -----
+🕶️ | Welche Brillenform hast du? | Rund; Eckig; Pilot; Cat-Eye; Keine Brille
+🌃 | Stadt bei Nacht oder Land bei Tag? | Stadt bei Nacht; Land bei Tag; Beides; Weder noch
+🪟 | Was siehst du gerade aus dem Fenster? | Häuser; Bäume/Grün; Straße; Himmel; Kein Fenster
+🎢 | Achterbahn: ja oder nein? | Ja!; Nur kleine; Lieber nicht; Nie im Leben
+🪀 | Was war als Kind dein liebstes Spielzeug? | Lego; Puppen; Autos; Bälle; Plüschtier; Videospiele
+🎂 | Welcher Kuchen geht immer? | Sachertorte; Apfelstrudel; Käsekuchen; Schokokuchen; Gugelhupf; Topfenstrudel
+☁️ | Was hättest du heute gern für Wetter? | Sonne; Schnee; Regen; Gewitter; Egal
+🏃 | Welchen Sport machst du am liebsten selbst? | Fußball; Laufen; Gym; Radfahren; Schwimmen; Keinen
+🎨 | Was ist deine Lieblingsfarbe? | Blau; Rot; Grün; Schwarz; Gelb; Lila
+📶 | WLAN oder mobile Daten gerade? | WLAN; Mobile Daten; Beides; Offline
+🧦 | Passen deine Socken heute zusammen? | Ja; Fast; Nein; Absichtlich nicht
+🗄️ | Wie ordentlich ist dein Schreibtisch? | Blitzblank; Geht so; Kreatives Chaos; Kein Tisch sichtbar
+🥟 | Welche Knödel? | Semmelknödel; Germknödel; Marillenknödel; Speckknödel; Kaspressknödel; Keine
+🥱 | Wie oft hast du heute schon gegähnt? | Gar nicht; 1–3 Mal; Oft; Gähne gerade
+📦 | Wartest du gerade auf ein Paket? | Ja; Mehrere; Nein; Ist schon da
+🧩 | Welches Rätsel heute? | Sudoku; Kreuzworträtsel; Wordle; Quiz; Keins
+🧪 | Welches Schulfach war deins? | Mathe; Deutsch; Sport; Bio; Geschichte; Kunst
+🚦 | Wie viele rote Ampeln hattest du heute? | Keine; 1–3; 4–10; Über 10; War nicht unterwegs
+🦖 | Welches Tier fasziniert dich? | Dinos; Haie; Wölfe; Eulen; Oktopus; Katzen
+🎥 | Original oder deutsche Synchro? | Original; Synchro; Mit Untertitel; Egal
+🧩 | Welches Spiel spielst du offline am liebsten? | Karten; Brettspiel; Puzzle; Schach; Uno; Keins
+🤖 | Hättest du gern einen Haushaltsroboter? | Sofort; Vielleicht; Nein; Hab schon einen
+🎶 | Wie hörst du Musik? | Streaming; Radio; Vinyl/CD; YouTube; Gar nicht
+🧉 | Was trinkst du zum Essen? | Wasser; Saft; Limo; Tee; Nichts
+# Saison: Jänner
+📝 | Hast du einen Neujahrsvorsatz? | Ja; Mehrere; Schon gebrochen; Nein
+🥗 | Welches Salat-Dressing? | Essig-Öl; Joghurt; French; Balsamico; Ohne
+🚶 | Gehst du schnell oder langsam? | Schnell; Normal; Gemütlich; Kommt drauf an
+🍜 | Asiatisch: was nimmst du? | Sushi; Ramen; Gebratene Nudeln; Curry; Pho; Dim Sum
+🛌 | In welcher Position schläfst du? | Rücken; Bauch; Seite; Wechselnd
+🍅 | Worauf kommt bei dir Ketchup? | Pommes; Nudeln; Ei; Alles; Nie
+🍫 | Welche Schokolade? | Vollmilch; Zartbitter; Weiß; Mit Nüssen; Keine
+# Saison: Oktober
+🎃 | Verkleidest du dich zu Halloween? | Ja; Vielleicht; Nein; Nur Süßes holen
+🔍 | Was hast du heute vergessen? | Nichts; Schlüssel; Handy; Kopfhörer; Geldbörse; Weiß nicht mehr
+# Saison: Valentinstag
+💝 | Feierst du Valentinstag? | Ja; Nein; Mit Freunden; Ignoriere ihn
+🍪 | Welche Kekse? | Schoko-Cookies; Butterkekse; Mürbteig; Spekulatius; Keine
+🕐 | Wie fühlt sich der Tag an? | Zu kurz; Genau richtig; Zieht sich; Schon vorbei?
+🎶 | Wie laut hörst du Musik? | Leise; Normal; Laut; Ohrenbetäubend
+📨 | Sprachnachricht oder Text? | Text; Sprachnachricht; Anruf; Nur Emojis
+🏢 | Wo arbeitest oder lernst du heute? | Büro; Homeoffice; Schule/Uni; Draußen; Unterwegs; Gar nicht
+🗣️ | Wie viele Sprachen sprichst du? | Eine; Zwei; Drei; Vier oder mehr
+🧦 | Ziehst du zuerst den linken oder rechten Socken an? | Links; Rechts; Keine Ahnung; Beide gleichzeitig
+🎡 | Im Prater: was zuerst? | Riesenrad; Achterbahn; Autodrom; Langos; Geisterbahn
+🥾 | Wie oft gehst du wandern? | Jede Woche; Ab und zu; Selten; Nie
+🏝️ | Was nimmst du auf eine einsame Insel mit? | Handy; Buch; Messer; Musik; Snacks; Hängematte
+⏱️ | Wie schnell antwortest du auf Nachrichten? | Sofort; Bald; Irgendwann; Ich vergesse es
+🏞️ | Was hast du heute in deiner Stadt entdeckt? |
+🖥️ | Welcher Bildschirm war heute zuerst an? | Handy; TV; Laptop; Konsole; Keiner
+📺 | Wie viele Folgen schaffst du am Stück? | Eine; 2–3; 4–6; Ganze Staffel
+🌡️ | Ist dir gerade warm oder kalt? | Zu warm; Angenehm; Etwas kalt; Eiskalt
+🧴 | Was nimmst du überallhin mit? | Wasserflasche; Lippenpflege; Kaugummi; Powerbank; Nichts
+
+# ----- Paket 5 (50 Fragen) -----
+🗂️ | Wie viele Tabs hast du gerade offen? | 1–5; 6–15; 16–50; Über 50; Kein Browser offen
+💡 | Welches Licht hast du gerade? | Lampe; Tageslicht; Kerzen; Nur Bildschirm; Dunkel
+🪐 | Lieblingsplanet? | Erde; Mars; Saturn; Jupiter; Pluto ❤️
+🛫 | Fenster- oder Gangplatz im Flugzeug? | Fenster; Gang; Mitte; Flieg nicht
+🧹 | Was steht heute im Haushalt an? | Abwasch; Wäsche; Staubsaugen; Einkaufen; Nichts 🙌
+🖼️ | Was ist dein Sperrbildschirm? | Menschen; Tier; Natur; Standard; Abstrakt; Meme
+🔋 | Dein Energielevel gerade? | 100 %; 75 %; 50 %; 25 %; Akku leer
+# Saison: Herbst
+🌰 | Maroni: ja oder nein? | Ja!; Nur am Markt; Selbst gebraten; Nein
+🥤 | Was trinkst du gerade am liebsten? | Wasser; Kaffee; Tee; Limo; Saft; Eistee
+✉️ | Hast du heute echte Post bekommen? | Ja, Brief; Ja, Paket; Nur Werbung; Nein
+🥨 | Was ist dein Lieblingsgebäck? | Semmel; Kipferl; Brezel; Croissant; Kornspitz; Plunder
+🧥 | Hoodie heute? | Ja; Nein; Gleich; Immer
+🪥 | Elektrische oder Hand-Zahnbürste? | Elektrisch; Hand; Beides; Sag ich nicht
+🎹 | Spielst du ein Instrument? | Gitarre; Klavier; Schlagzeug; Anderes; Früher mal; Nein
+🦸 | Welche Superkraft hättest du gern? | Fliegen; Unsichtbar; Teleportieren; Gedanken lesen; Zeit stoppen
+🚪 | Wer hat heute als Letztes bei dir angeläutet? | Paketdienst; Nachbarn; Freunde; Familie; Niemand
+🎵 | Welches Lied hast du heute im Kopf? |
+🌻 | Lieblingsblume? | Rose; Sonnenblume; Tulpe; Gänseblümchen; Lavendel; Keine
+# Saison: September
+🏖️ | Wie war dein Sommer? | Super; Gut; Zu kurz; Zu heiß; Langweilig
+🪞 | Wie oft hast du heute in den Spiegel geschaut? | Gar nicht; 1–2 Mal; 3–5 Mal; Oft
+🧗 | Klettern: schon probiert? | Ja, oft; Einmal; Will ich; Nein danke
+🐌 | Dein Tempo heute? | Schnecke; Schildkröte; Normal; Gepard
+🌐 | Welche Sprache würdest du gern lernen? | Englisch; Spanisch; Italienisch; Japanisch; Französisch; Keine
+🥧 | Strudel: welcher? | Apfel; Topfen; Mohn; Kirsche; Gemüse; Keiner
+🌇 | Wie sieht deine Stadt heute aus? | Sonnig; Grau; Verschneit; Nass; Neblig; Bunt
+🎟️ | Wann warst du zuletzt auf einem Konzert? | Diesen Monat; Dieses Jahr; Länger her; Noch nie
+💧 | Leitungswasser oder Mineral? | Leitungswasser; Prickelnd; Still; Beides
+🛀 | Badewanne oder Dusche? | Badewanne; Dusche; Egal; Sauna
+🏆 | Was kannst du richtig gut? |
+🍝 | Welche Nudelsorte? | Spaghetti; Penne; Fusilli; Farfalle; Lasagne; Tortellini
+🧠 | Woran denkst du gerade? | Essen; Arbeit/Schule; Freunde; Schlaf; Wochenende; Nichts
+🧃 | Welcher Saft? | Apfel; Orange; Multivitamin; Johannisbeere; Kein Saft
+✍️ | Links- oder Rechtshänder? | Rechts; Links; Beidhändig; Je nachdem
+# Saison: Winter
+⛷️ | Ski oder Snowboard? | Ski; Snowboard; Langlauf; Rodeln; Nur zuschauen
+🌳 | Wo ist dein Lieblingsplatz in deiner Stadt? | Park; Café; Hauptplatz; Fluss/See; Sportplatz; Daheim
+🎒 | Wie schwer ist deine Tasche heute? | Leicht; Normal; Schwer; Mega schwer; Keine Tasche
+🔨 | Heimwerken: kannst du's? | Profi; Geht so; Mit YouTube; Ich ruf wen an
+📚 | Was lernst du gerade? | Sprache; Instrument; Sport; Für Schule/Job; Nichts
+☕ | Wie viele Kaffee hattest du heute schon? | Keinen; 1; 2; 3; 4 oder mehr
+🌅 | Sonnenaufgang oder Sonnenuntergang? | Aufgang; Untergang; Beides; Keins gesehen
+🎮 | Lieblings-Spielgenre? | Shooter; Rennen; Sport; Rollenspiel; Puzzle; Kein Gamer
+🎮 | Hast du heute gezockt? | Ja, Konsole; Ja, PC; Ja, Handy; Nein; Kommt noch
+# Saison: Dezember
+🎄 | Steht bei dir schon ein Christbaum? | Ja, echt; Ja, künstlich; Kommt noch; Gibt's keinen
+💬 | Wie viele Nachrichten hast du heute geschrieben? | Unter 10; 10–50; 50–100; Über 100; Keine
+😀 | Welches Emoji passt heute zu dir? |
+# Saison: Winter
+⛸️ | Eislaufen: kannst du's? | Ja, gut; So halbwegs; Nur am Geländer; Nein
+🔑 | Wie viele Schlüssel hast du am Bund? | 1–2; 3–4; 5–7; Über 7; Keinen
+🥛 | Welche Milch? | Kuhmilch; Hafer; Soja; Mandel; Keine
+🕹️ | Welche Retro-Konsole? | Game Boy; NES/SNES; N64; PlayStation 1; Sega; Keine
+🌕 | Hast du heute den Mond gesehen? | Ja; Nein; Bewölkt; Noch nicht
+
+# ----- Paket 6 (50 Fragen) -----
+🍲 | Welche Suppe? | Frittaten; Leberknödel; Gulasch; Tomaten; Kürbis; Keine
+🧀 | Lieblingskäse? | Gouda; Emmentaler; Mozzarella; Camembert; Bergkäse; Kein Käse
+🧇 | Waffeln oder Palatschinken? | Waffeln; Palatschinken; Beides; Keins
+🌧️ | Was machst du an einem Regentag? | Serie; Lesen; Gaming; Rausgehen; Schlafen; Backen
+✏️ | Bleistift oder Kuli? | Bleistift; Kuli; Füllfeder; Tablet
+📺 | Wie schaust du Serien? | Folge für Folge; Binge; Nebenbei; Gar nicht
+🥣 | Warm oder kalt zu Abend? | Warm; Kalt; Jause; Kein Abendessen
+# Saison: Herbst
+🎃 | Kürbis: wie am liebsten? | Suppe; Aus dem Ofen; Schnitzen; Kernöl; Gar nicht
+🙃 | Wie war dein Morgen? | Super; Okay; Chaotisch; Verschlafen; Stressig
+👣 | Wie weit bist du heute gegangen? | Kaum; Unter 1 km; 1–5 km; Über 5 km; Keine Ahnung
+🔔 | Wie weckt dich dein Wecker? | Handy-Ton; Musik; Klassischer Wecker; Kein Wecker; Mensch/Tier
+🌙 | Wann gehst du heute schlafen? | Vor 22 Uhr; 22–23 Uhr; 23–24 Uhr; Nach Mitternacht; Weiß nicht
+📱 | Was ist an deinem Handy? | Hülle; Nur Panzerglas; Hülle mit Muster; Nackt; Ständer/Ring
+🧭 | Wie gut ist dein Orientierungssinn? | Super; Okay; Schlecht; Nur mit Handy
+🎙️ | Welchen Podcast hörst du heute? | Comedy; Wissen; True Crime; Gaming; Musik; Keinen
+🌹 | Lieber Blumen oder Schokolade? | Blumen; Schokolade; Beides; Keins
+📬 | Was war heute im Briefkasten? | Brief; Werbung; Paketzettel; Nichts; Nicht geschaut
+🏪 | Wo holst du dir unterwegs am liebsten was? | Bäckerei; Supermarkt; Tankstelle; Würstelstand; Kebab; Nirgends
+🖍️ | Malst oder zeichnest du? | Oft; Manchmal; Nur kritzeln; Nie
+🧳 | Packst du früh oder in letzter Minute? | Tage vorher; Am Vortag; Letzte Minute; Gar nicht
+🍽️ | Geschirrspüler oder Hand? | Geschirrspüler; Hand; Beides; Andere machen's
+🐾 | Hast du heute ein Tier gestreichelt? | Ja; Nein; Gleich; Hab keins da
+🔥 | Wie heizt du gerade? | Heizung; Kamin; Kuscheldecke; Fußbodenheizung; Gar nicht
+# Saison: Dezember
+🍪 | Welche Weihnachtskekse magst du am liebsten? | Vanillekipferl; Linzer Augen; Zimtsterne; Lebkuchen; Kokosbusserl; Keine
+📲 | Wie viele Apps hast du heute schon geöffnet? | 1–5; 6–10; 11–20; Über 20; Keine Ahnung
+🍳 | Eier: wie am liebsten? | Gekocht; Spiegelei; Rührei; Omelett; Pochiert; Gar nicht
+# Saison: Sommer
+🌀 | Ventilator oder Klimaanlage? | Ventilator; Klimaanlage; Fenster auf; Leiden 🥵
+😌 | Wie entspannst du heute? | Musik; Serie; Spazieren; Lesen; Gaming; Gar nicht
+# Saison: Fasching
+🎭 | Gehst du verkleidet in den Fasching? | Ja!; Vielleicht; Nein; Nur Krapfen 🍩
+😇 | Schon eine gute Tat heute? | Ja; Eine kleine; Noch nicht; Heute nicht 😈
+🪮 | Wie lange brauchst du für die Haare? | Gar nicht; 1 Minute; 5 Minuten; Länger
+☎️ | Gibt's bei dir noch ein Festnetz? | Ja; Nein; Früher; Was ist das?
+🍎 | Welches Obst hast du zuletzt gegessen? | Apfel; Banane; Orange; Beeren; Birne; Keins
+⏳ | Wie lang bist du heute schon wach? | Unter 2 Std.; 2–5 Std.; 5–10 Std.; Über 10 Std.
+🧷 | Wie viele Taschen hat deine Hose heute? | Keine; 2; 4; 6 oder mehr
+🥿 | Schuhe zubinden oder reinschlüpfen? | Zubinden; Reinschlüpfen; Klett; Barfuß
+🧸 | Hast du noch ein Kuscheltier? | Ja; Mehrere; Irgendwo; Nein
+🍿 | Was isst du im Kino? | Popcorn; Nachos; Süßes; Nichts; Mitgebrachtes
+# Saison: Sommer
+🍨 | Wie viele Eis hattest du diese Woche? | Keins; 1; 2–3; 4 oder mehr; Ist ja Sommer!
+🚏 | Wie weit ist deine nächste Haltestelle? | Unter 2 Min.; 2–5 Min.; 5–10 Min.; Weiter; Keine Ahnung
+☀️ | Was machst du als Erstes nach dem Aufstehen? | Handy; Kaffee; Bad; Fenster auf; Frühstück; Wieder hinlegen
+🍣 | Sushi: ja oder nein? | Ja!; Nur Maki; Nur vegetarisch; Nein
+💌 | Wann hast du zuletzt eine Postkarte geschrieben? | Heuer; Länger her; Noch nie; Gerade eben
+🐟 | Welches Haustier hattest du als Kind? | Hund; Katze; Hase; Fisch; Vogel; Keins
+🌊 | Fluss, See oder Meer? | Fluss; See; Meer; Pool; Keins
+🌱 | Gärtnerst du? | Garten; Balkon; Fensterbank; Gar nicht
+🙋 | Hast du heute jemandem geholfen? | Ja; Nein; Mir wurde geholfen; Noch nicht
+🌶️ | Wie scharf isst du? | Gar nicht; Ein bisschen; Mittel; Sehr scharf; Extrem scharf
+🔢 | Was ist deine Lieblingszahl? | 1; 3; 7; 13; 42; Andere
+🎪 | Gehst du auf Feste in deiner Stadt? | Immer; Manchmal; Selten; Nie
+
+# ----- Paket 7 (36 Fragen) -----
+🍓 | Erdbeeren mit? | Schlag; Zucker; Schoko; Pur; Keine
+🧺 | Wie lange liegt deine Wäsche schon? | Frisch weggeräumt; Paar Tage; Stuhl-Berg; Welche Wäsche?
+🍿 | Süßes oder salziges Popcorn? | Süß; Salzig; Gemischt; Kein Popcorn
+🤝 | Hast du heute jemanden Neues kennengelernt? | Ja; Nein; Online; Vielleicht später
+# Saison: Dezember
+⛄ | Gibt's heuer weiße Weihnachten? | Ja, sicher; Hoffentlich; Nie im Leben; Egal
+🍭 | Kaugummi heute? | Ja; Nein; Gerade jetzt; Nie
+🎭 | Theater, Kino oder Konzert? | Theater; Kino; Konzert; Kabarett; Nichts davon
+🪴 | Wie viele Pflanzen stehen in deinem Zimmer? | Viele; Ein paar; Eine; Keine; Nur künstliche
+🏖️ | Welcher Urlaubstyp bist du? | Strand; Städtereise; Wandern; Camping; Roadtrip; Daheim
+🥚 | Eierspeis oder Spiegelei? | Eierspeis; Spiegelei; Beides; Keins
+☔ | Hast du heute einen Schirm dabei? | Ja; Nein; Vergessen; Kapuze reicht
+# Saison: Dezember
+🎁 | Sind deine Geschenke schon fertig? | Alle; Die Hälfte; Noch keins; Schenke nichts
+🎩 | Welcher Hut steht dir? | Kappe; Haube; Fedora; Sonnenhut; Keiner
+🎉 | Was gibt's heute zu feiern? | Nichts; Kleinigkeit; Geburtstag; Feierabend; Wochenende
+🌤️ | Sonnig oder lieber bewölkt? | Sonnig; Bewölkt; Regen; Schnee; Egal
+♻️ | Wie streng trennst du Müll? | Perfekt; Meistens; Geht so; Eher gar nicht
+😴 | Hast du heute schon ein Nickerchen gemacht? | Ja; Nein; Kommt noch; Hätte ich gern
+📖 | Was liest du am liebsten? | Krimi; Fantasy; Sachbuch; Romantik; Comics; Lese nicht
+📸 | Was war das letzte Foto auf deinem Handy? | Essen; Screenshot; Natur; Menschen; Tier; Etwas Lustiges
+👓 | Sonnenbrille heute? | Auf; In der Tasche; Nein; Bräuchte eine
+⌛ | Zeitreise: wohin? | Vergangenheit; Zukunft; Nur gestern; Nirgends
+🧊 | Eiswürfel ins Getränk? | Immer; Nur im Sommer; Nie; Viel zu viel
+🧁 | Backst du heute? | Ja; Vielleicht; Nein; Nur Fertigteig
+🍯 | Honig oder Marmelade? | Honig; Marmelade; Nutella; Nichts davon
+🛏️ | Hast du heute dein Bett gemacht? | Ja; Nein; Halbwegs; Lieg noch drin
+🕺 | Würdest du heute tanzen gehen? | Sofort; Vielleicht; Lieber nicht; Nur daheim
+🌍 | Wie viele Länder hast du schon besucht? | 1–3; 4–7; 8–15; Über 15; Nur Österreich
+📏 | Bist du eher Planer oder spontan? | Planer; Spontan; Beides; Kommt drauf an
+📍 | Wo bist du gerade? | Daheim; Arbeit; Schule/Uni; Unterwegs; Draußen; Bei Freunden
+🩴 | Was trägst du daheim an den Füßen? | Hausschuhe; Socken; Barfuß; Straßenschuhe
+🍵 | Welcher Tee ist deiner? | Schwarztee; Grüntee; Früchtetee; Kräutertee; Pfefferminz; Kein Tee
+⚡ | Wie wach bist du gerade? | Hellwach; Wach; Geht so; Halb im Schlaf; Zombie
+🍽️ | Wer hat heute gekocht? | Ich; Familie; Partner/in; Kantine; Lieferdienst; Niemand
+🎤 | Singst du heute unter der Dusche? | Ja, laut; Leise; Nur summen; Nein
+# Saison: Sommer
+🍉 | Lieblings-Sommerobst? | Wassermelone; Erdbeeren; Marillen; Kirschen; Pfirsich
+# Saison: Winter
+❄️ | Wie viel Schnee liegt bei dir? | Keiner; Ein Hauch; Ein paar cm; Viel; Schneechaos
+
+# ----- Reserve (17 Fragen, auskommentiert – zum Tauschen, falls etwas doppelt ist oder nicht gefällt) -----
+# 🌮 | Lieblingsküche? | Italienisch; Österreichisch; Asiatisch; Mexikanisch; Griechisch; Indisch
+# 🩳 | Ab wann trägst du kurze Hosen? | Ab 15 °C; Ab 20 °C; Ab 25 °C; Immer; Nie
+# 🥡 | Wie oft isst du auswärts? | Täglich; Mehrmals pro Woche; Einmal pro Woche; Selten
+# 🍕 | Welcher Pizzabelag gewinnt? | Margherita; Salami; Funghi; Hawaii; Tonno; Vegetarisch
+# 🥖 | Warst du heute beim Bäcker? | Ja; Nein; Gleich; Supermarkt-Gebäck
+# 🫓 | Langos oder Kebab? | Langos; Kebab; Beides; Keins
+# 👯 | Mit wem verbringst du heute die meiste Zeit? | Familie; Freunde; Kollegen; Mitschüler; Allein; Haustier
+# 📢 | Woher weißt du, was in deiner Stadt los ist? | Social Media; Freunde; Gemeindezeitung; Plakate; Gar nicht
+# 🎬 | Wann warst du zuletzt im Kino? | Diesen Monat; Heuer; Länger her; Weiß nicht mehr
+# 🧳 | Was ist immer in deiner Tasche? | Handy; Kopfhörer; Taschentücher; Snack; Ladekabel; Wasserflasche
+# 🌞 | Was machst du am liebsten an einem freien Tag? | Ausschlafen; Raus; Freunde; Gaming; Serien; Sport
+# 🍟 | Pommes mit? | Ketchup; Mayo; Beides; Ohne; Andere Sauce
+# 🛰️ | Hast du schon einen Satelliten am Himmel gesehen? | Ja; Nein; Glaub schon; Will ich
+# 🌬️ | Fenster offen beim Schlafen? | Ja; Gekippt; Nein; Je nach Wetter
+# ✂️ | Was machst du gern mit den Händen? | Basteln; Stricken; Heimwerken; Kochen; Malen; Nichts
+# 🚴 | Bist du heute Rad gefahren? | Ja; Nein; Indoor; Zu kalt
+# 🔁 | Hörst du ein Lied in Dauerschleife? | Ja; Manchmal; Nein; Gerade jetzt

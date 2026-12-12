@@ -16,6 +16,19 @@ Jeden Tag eine zufällige Frage für alle, z.B. „Welche Farbe hat deine Hose h
   - Balken-Statistik, Live-Feed, aktivste Städte.
 - **Rangliste** nach Streak oder Punkten, **Profil** mit Abzeichen und Verlauf.
 
+## Demo-Modus (derzeit aktiv)
+
+Solange kein Server läuft, arbeitet die Seite im **Demo-Modus** (`docs/config.js` → `demo: true`):
+
+- Die Tagesfrage kommt aus der Textdatei [`shared/fragen.txt`](shared/fragen.txt) statt aus der Datenbank.
+  Format: `Emoji | Frage | Antwort1; Antwort2; …` (Antwortfeld leer = Freitext), höchstens 365 Fragen.
+  Nach jeder Änderung `npm run fragen` ausführen: prüft die Datei und kopiert sie nach `docs/fragen.txt`.
+- Auswahl: Die Liste wird pro Jahr fest gemischt (Startwert = Jahreszahl), Frage Nr. = Tag im Jahr.
+  Alle sehen dieselbe Frage, Wechsel um Mitternacht (Wiener Zeit).
+- Antworten, Accounts und Streaks bleiben nur im Browser des Geräts (`docs/demo.js`).
+  Andere Antworten sind Beispiele (im Feed als „Beispiel“ markiert), ein Hinweis oben auf der Seite sagt das.
+- Ausschalten: `demo: false` in `docs/config.js`. Zum Testen ohne Änderung: `?demo=1` bzw. `?demo=0` an die Adresse hängen.
+
 ## Live auf GitHub Pages
 
 Die Seite selbst (Ordner `docs/`) liegt auf GitHub Pages. Gespeichert werden die Antworten von einem kleinen,
@@ -88,6 +101,8 @@ Optional: `PORT=8080 node server.js`, Zeitzone mit `TZ_APP=Europe/Berlin` (Stand
 | `docs/` | Frontend (HTML/CSS/JS, mobil optimiert), `config.js` (Server-Adresse) – wird von GitHub Pages ausgeliefert |
 | `docs/tokens.css`, `docs/icons/`, `docs/logo.svg` | **Automatisch erzeugt** aus `shared/design-tokens.json` und `brand/` mit `npm run design` – nicht von Hand ändern |
 | `docs/fonts/` | Bricolage Grotesque + Nunito Sans (variabel, Latin, SIL OFL 1.1 – Lizenzen liegen daneben) |
+| `shared/fragen.txt` | Tagesfragen als Textdatei (Quelle). `npm run fragen` prüft und kopiert nach `docs/fragen.txt` |
+| `docs/demo.js` | Demo-Modus: ersetzt Server und Datenbank im Browser |
 | `tools/tokens-to-css.js` | Erzeugt `docs/tokens.css` und kopiert Logo/Icons. Nach jeder Änderung an den Tokens oder am Logo ausführen |
 | `start.bat` | Startskript für Windows |
 

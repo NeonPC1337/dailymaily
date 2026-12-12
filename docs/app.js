@@ -5,8 +5,13 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 let me = null, today = null, selected = null, boardData = null, boardKey = 'byStreak', authMode = 'login';
 
 // Server-Adresse: leer = gleicher Server (node server.js), sonst z. B. der Cloudflare Worker (config.js)
-const API_BASE = String((window.DM_CONFIG && window.DM_CONFIG.apiUrl) || '').trim().replace(/\/+$/, '');
-const NO_BACKEND = !API_BASE && location.hostname.endsWith('github.io');
+const CFG = window.DM_CONFIG || {};
+const API_BASE = String(CFG.apiUrl || '').trim().replace(/\/+$/, '');
+// Demo-Modus (demo.js): Frage aus fragen.txt, Daten nur im Browser – statt Server und Datenbank.
+// An: config.js → demo: true, oder ?demo=1 in der Adresse. Aus: ?demo=0.
+const DEMO_PARAM = new URLSearchParams(location.search).get('demo');
+const DEMO = !!window.DM_DEMO && (DEMO_PARAM === '1' || (DEMO_PARAM !== '0' && CFG.demo === true));
+const NO_BACKEND = !DEMO && !API_BASE && location.hostname.endsWith('github.io');
 // Login und Gast-Kennung liegen im Browser (localStorage) und gehen als Header mit,
 // damit es auch funktioniert, wenn Seite und Server auf verschiedenen Adressen liegen.
 const store = {
@@ -20,6 +25,12 @@ async function api(path, body) {
   if (tok) headers.Authorization = 'Bearer ' + tok;
   if (gid) headers['X-Guest-Id'] = gid;
   if (body) headers['Content-Type'] = 'application/json';
+  if (DEMO) {
+    const data = await window.DM_DEMO.request(path, body, { token: tok, guestId: gid });
+    if (data.token !== undefined) store.set('dmToken', data.token);
+    if (data.guestId) store.set('dmGuest', data.guestId);
+    return data;
+  }
   let res;
   try { res = await fetch(API_BASE + '/api/' + path, body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers }); }
   catch { throw new Error('Keine Verbindung zum Server.'); }
@@ -34,6 +45,9 @@ const svgIcon = (name, cls = 'ic') => { const s = document.createElementNS('http
 const dotColor = (answer) => getComputedStyle(document.documentElement).getPropertyValue('--dot-' + answer.toLowerCase().replace(/\s+/g, '')).trim();
 const fmt = (n) => Number(n).toLocaleString('de-AT');
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); }
+
+// ---------- Demo-Hinweis ----------
+if (DEMO) $('demo-note').classList.remove('hidden');
 
 // ---------- Tabs ----------
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => showTab(b.dataset.tab));
@@ -212,7 +226,8 @@ function renderResults() {
   const feed = $('feed'); feed.textContent = '';
   today.feed.forEach((f) => {
     const name = el('span', {}, el('b', { textContent: f.name }), ` aus ${f.city}`);
-    if (f.guest) name.append(el('span', { className: 'tag', textContent: 'Gast' }));
+    if (f.example) name.append(el('span', { className: 'tag', textContent: 'Beispiel' }));
+    else if (f.guest) name.append(el('span', { className: 'tag', textContent: 'Gast' }));
     const ini = el('span', { className: 'ini', textContent: (f.name[0] || '?').toUpperCase() }); ini.setAttribute('aria-hidden', 'true');
     feed.append(el('li', {}, ini, el('div', { className: 'txt' }, name, el('span', { className: 'sub', textContent: f.answer }))));
   });
