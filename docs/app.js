@@ -29,12 +29,17 @@ async function api(path, body) {
   if (!res.ok) throw new Error(data.error || 'Fehler');
   return data;
 }
+const svgIcon = (name, cls = 'ic') => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); const u = document.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s; };
+// Farbpunkt für Farbfragen aus den Design-Tokens (--dot-blau usw.), unbekannte Antwort = kein Punkt
+const dotColor = (answer) => getComputedStyle(document.documentElement).getPropertyValue('--dot-' + answer.toLowerCase().replace(/\s+/g, '')).trim();
+const fmt = (n) => Number(n).toLocaleString('de-AT');
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); }
 
 // ---------- Tabs ----------
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => showTab(b.dataset.tab));
 function showTab(name) {
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tabs button').forEach((b) => { const on = b.dataset.tab === name; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === 'tab-' + name));
   if (name === 'leaderboard') loadBoard();
   if (name === 'profile') renderProfile();
@@ -43,7 +48,11 @@ function showTab(name) {
 // ---------- Header ----------
 function renderUserbox() {
   const box = $('userbox'); box.textContent = '';
-  if (me) box.append(el('span', { className: 'pill', textContent: `🔥 ${me.streak}` }), el('span', { className: 'pill', textContent: `⭐ ${me.points}` }));
+  if (me) {
+    const st = el('span', { className: 'pill streak', title: 'Streak' }, svgIcon('flame'), String(me.streak)); st.setAttribute('aria-label', `Streak ${me.streak} ${me.streak === 1 ? 'Tag' : 'Tage'}`);
+    const pt = el('span', { className: 'pill', title: 'Punkte' }, svgIcon('star'), fmt(me.points)); pt.setAttribute('aria-label', `${me.points} Punkte`);
+    box.append(st, pt);
+  }
   else box.append(el('a', { href: '#', textContent: 'Einloggen', onclick: (e) => { e.preventDefault(); openAuth('login'); } }));
 }
 
@@ -57,7 +66,7 @@ function renderToday() {
   $('q-date').textContent = d.toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long' });
   $('q-emoji').textContent = today.question.emoji;
   $('q-text').textContent = today.question.text;
-  $('q-total').textContent = `${today.total} ${today.total === 1 ? 'Antwort' : 'Antworten'}`;
+  $('q-total').textContent = `${fmt(today.total)} ${today.total === 1 ? 'Antwort' : 'Antworten'}`;
 
   const answered = !!today.myAnswer;
   $('answer-area').classList.toggle('hidden', answered);
@@ -67,8 +76,8 @@ function renderToday() {
   if (!answered) renderOptions(); else renderResults();
 
   const cities = $('cities'); cities.textContent = '';
-  if (!today.topCities.length) cities.append(el('li', { textContent: 'Noch niemand – sei die/der Erste!' }));
-  today.topCities.forEach((c) => cities.append(el('li', {}, el('span', { textContent: '📍 ' + c.city }), el('b', { textContent: c.count }))));
+  if (!today.topCities.length) cities.append(el('li', { textContent: 'Noch niemand – sei die erste Antwort!' }));
+  today.topCities.forEach((c) => cities.append(el('li', {}, el('span', {}, svgIcon('pin'), c.city), el('span', { textContent: fmt(c.count) }))));
 }
 function renderOptions() {
   const box = $('options'); box.textContent = ''; selected = null;
@@ -76,11 +85,16 @@ function renderOptions() {
   // Textfeld ist immer da: bei Auswahlfragen als Alternative zu den Buttons
   $('text-form').classList.remove('hidden');
   $('text-answer').value = '';
-  $('text-answer').placeholder = isText ? 'Deine Antwort…' : 'Oder eigene Antwort eintippen…';
+  $('text-answer').placeholder = isText ? 'Deine Antwort eintippen …' : 'Eigene Antwort eintippen …';
+  $('text-label').textContent = isText ? 'Deine Antwort' : 'Oder eigene Antwort';
+  updateOwn();
   box.classList.toggle('hidden', isText);
   if (!isText) today.question.options.forEach((o) => {
-    const b = el('button', { type: 'button', textContent: o });
-    b.onclick = () => { selected = o; $('text-answer').value = ''; box.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b)); updateSubmit(); };
+    const b = el('button', { type: 'button' });
+    const dot = dotColor(o);
+    if (dot) { const d = el('span', { className: 'answer-dot' }); d.style.background = dot; d.setAttribute('aria-hidden', 'true'); b.append(d); }
+    b.append(o); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { selected = o; $('text-answer').value = ''; updateOwn(); box.querySelectorAll('button').forEach((x) => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', String(x === b)); }); updateSubmit(); };
     box.append(b);
   });
   const savedName = localStorage.getItem('guestName'), savedCity = localStorage.getItem('guestCity');
@@ -91,8 +105,16 @@ function renderOptions() {
 function currentAnswer() { return $('text-answer').value.trim() || selected; }
 // Sobald man selbst tippt, wird die angeklickte Vorgabe abgewählt
 $('text-answer').addEventListener('input', () => {
-  if ($('text-answer').value.trim() && selected) { selected = null; $('options').querySelectorAll('button').forEach((x) => x.classList.remove('sel')); }
+  if ($('text-answer').value.trim() && selected) { selected = null; $('options').querySelectorAll('button').forEach((x) => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); }); }
+  updateOwn();
 });
+// Zähler „12/40“ und Hervorhebung des Felds, sobald etwas drinsteht
+function updateOwn() {
+  const n = $('text-answer').value.length;
+  $('own-count').textContent = `${n}/40`;
+  $('own-count').setAttribute('aria-label', `${n} von 40 Zeichen`);
+  $('own-box').classList.toggle('filled', !!$('text-answer').value.trim());
+}
 function updateSubmit() {
   const guestOk = me || ($('guest-name').value.trim().length >= 3 && $('guest-city').value.trim().length >= 2);
   $('submit-btn').disabled = !(currentAnswer() && guestOk);
@@ -115,23 +137,29 @@ $('submit-btn').onclick = async () => {
     renderToday();
     if (r.reward) showReward(r.reward);
     else $('reward').classList.add('hidden');
+    $('result-card').focus({ preventScroll: false });
   } catch (e) { $('answer-error').textContent = e.message; updateSubmit(); }
 };
 
 function showReward(rw) {
   const box = $('reward'); box.textContent = ''; box.classList.remove('hidden');
-  box.append(el('div', { className: 'big', textContent: `+${rw.points} Punkte` }), el('div', { textContent: `🔥 ${rw.streak} ${rw.streak === 1 ? 'Tag' : 'Tage'} Streak – komm morgen wieder!` }));
-  rw.newBadges.forEach((b) => { box.append(el('div', { textContent: `Neues Abzeichen: ${b.emoji} ${b.name}` })); toast(`${b.emoji} Abzeichen freigeschaltet: ${b.name}`); });
+  const title = rw.streak === 1 ? 'Dein erster Tag!' : `${rw.streak} Tage in Folge!`;
+  const parts = [`+${rw.points} Punkte`, 'komm morgen wieder'];
+  rw.newBadges.forEach((b) => { parts.splice(1, 0, `neues Abzeichen: ${b.emoji} ${b.name}`); toast(`${b.emoji} Abzeichen freigeschaltet: ${b.name}`); });
+  box.append(el('div', { className: 'reward-ico' }, svgIcon('flame')), el('div', { className: 'reward-text' }, el('b', { textContent: title }), el('span', { textContent: parts.join(' · ') })));
 }
 
 function renderSameCity(c, box) {
   box.textContent = '';
+  box.classList.toggle('hidden', !c);
   if (!c) return;
+  const txt = el('span');
   if (c.others <= 0) {
-    box.append(`📍 In ${c.city} hat sonst noch niemand dasselbe geantwortet` + (c.cityTotal > 1 ? ` (${c.cityTotal} Antworten aus ${c.city}).` : '.'));
+    txt.append(el('b', { textContent: `In ${c.city}: noch niemand wie du.` }), c.cityTotal > 1 ? ` ${fmt(c.cityTotal)} Antworten aus ${c.city}.` : '');
   } else {
-    box.append('📍 In ' + c.city + ': ', el('b', { textContent: c.others }), ` ${c.others === 1 ? 'andere Person hat' : 'andere Leute haben'} dasselbe geantwortet · ${c.total} von ${c.cityTotal} Antworten aus ${c.city}`);
+    txt.append(el('b', { textContent: `In ${c.city}: ${fmt(c.others)} ${c.others === 1 ? 'andere Person' : 'andere'} wie du.` }), ` ${fmt(c.total)} von ${fmt(c.cityTotal)} Antworten aus ${c.city}.`);
   }
+  box.append(svgIcon('pin'), txt);
 }
 
 $('city-form').onsubmit = async (e) => {
@@ -141,42 +169,52 @@ $('city-form').onsubmit = async (e) => {
   if (name.length < 2) return box.append(el('div', { className: 'error', textContent: 'Bitte gib eine Stadt ein.' }));
   try {
     const r = await api('city?name=' + encodeURIComponent(name));
-    if (!r.total) return box.append(el('div', { className: 'sub', textContent: `Aus ${r.city} hat heute noch niemand geantwortet.` }));
-    const who = r.same === 1 ? 'Person hat' : 'Leute haben';
+    if (!r.total) return box.append(el('b', { textContent: `Aus ${r.city} hat heute noch niemand geantwortet.` }), el('span', { className: 'muted small', textContent: 'Kennst du jemanden dort? Schick die Frage weiter.' }));
+    const ol = el('ol');
+    r.top.forEach((t, i) => ol.append(el('li', {}, el('span', { textContent: `${i + 1}. ${t.answer}` }), el('span', { textContent: `${Math.round((t.count / r.total) * 100)} %` }))));
     box.append(
-      el('div', { className: 'big', textContent: r.same }),
-      el('div', { className: 'sub', textContent: `${r.isOwnCity ? 'andere ' : ''}${who} in ${r.city} ebenfalls „${r.myAnswer}“ geantwortet · ${r.total} ${r.total === 1 ? 'Antwort' : 'Antworten'} aus ${r.city} insgesamt` }),
-      el('div', { className: 'top', textContent: 'Top in ' + r.city + ': ' + r.top.map((t) => `${t.answer} (${t.count})`).join(' · ') }));
+      el('div', { className: 'big-line' }, el('span', { className: 'big-number', textContent: fmt(r.same) }),
+        el('span', { className: 'lbl' }, `${r.isOwnCity ? 'andere ' : ''}in ${r.city} sagen auch „${r.myAnswer}“`, el('span', { textContent: `von ${fmt(r.total)} ${r.total === 1 ? 'Antwort' : 'Antworten'} aus ${r.city}` }))),
+      ol);
   } catch (err) { box.append(el('div', { className: 'error', textContent: err.message })); }
 };
 
 function renderResults() {
   $('my-answer').textContent = today.myAnswer;
   const s = today.sameAsMe;
-  if (s.others === 0) {
+  const unikat = s.others === 0;
+  $('result-card').classList.toggle('unikat', unikat);
+  if (unikat) {
     $('same-big').textContent = '🦄';
-    $('same-sub').textContent = today.total === 1 ? 'Du bist heute die/der Erste – noch niemand sonst hat geantwortet.' : 'Niemand sonst hat das geantwortet – du bist ein Unikat!';
+    $('same-label').textContent = today.total === 1 ? 'Du bist heute die erste Antwort.' : 'Du bist ein Unikat!';
+    $('same-sub').textContent = today.total === 1 ? 'Noch niemand sonst hat geantwortet.' : 'Niemand sonst hat das geantwortet.';
   } else {
-    $('same-big').textContent = s.others;
-    $('same-sub').textContent = `${s.others === 1 ? 'andere Person hat' : 'andere Leute haben'} dasselbe geantwortet wie du · ${s.pct} % aller Antworten · Platz ${s.rank} der beliebtesten`;
+    $('same-big').textContent = fmt(s.others);
+    $('same-label').textContent = s.others === 1 ? 'andere Person hat das auch gesagt' : 'andere haben das auch gesagt';
+    $('same-sub').textContent = `${s.pct} % aller Antworten · Platz ${s.rank} von ${today.stats.length}`;
   }
+  $('result-card').setAttribute('aria-label', unikat ? `Deine Antwort: ${today.myAnswer}. ${$('same-label').textContent}` : `Deine Antwort: ${today.myAnswer}. ${s.others} ${$('same-label').textContent}, ${s.pct} Prozent.`);
+  $('stats-total').textContent = `${fmt(today.total)} ${today.total === 1 ? 'Antwort' : 'Antworten'}`;
   renderSameCity(today.sameCity, $('same-city'));
   $('city-list').replaceChildren(...(today.allCities || []).map((c) => el('option', { value: c })));
   if (!$('city-input').value && today.sameCity) $('city-input').value = today.sameCity.city;
   const stats = $('stats'); stats.textContent = '';
   today.stats.forEach((st) => {
     const mine = st.answer.toLowerCase() === today.myAnswer.toLowerCase();
-    const fill = el('div', { className: 'fill' });
-    stats.append(el('div', { className: 'stat-row' + (mine ? ' mine' : '') },
-      el('div', { className: 'top-line' }, el('span', { textContent: (mine ? '👉 ' : '') + st.answer }), el('span', { textContent: `${st.count} ${st.count === 1 ? 'Person' : 'Leute'} · ${st.pct} %` })),
-      el('div', { className: 'bar' }, fill)));
+    const fill = el('div', { className: 'fill' + (mine ? ' mine' : '') });
+    const row = el('div', { className: 'bar-row' },
+      el('div', { className: 'top-line', ariaHidden: 'true' }, el('span', { textContent: st.answer + (mine ? ' (du)' : '') }), el('span', { textContent: `${st.pct} %` })),
+      el('div', { className: 'bar', ariaHidden: 'true' }, fill),
+      el('span', { className: 'sr-only', textContent: `${st.answer}${mine ? ', deine Antwort' : ''}, ${st.pct} Prozent, ${st.count} ${st.count === 1 ? 'Person' : 'Leute'}` }));
+    stats.append(row);
     requestAnimationFrame(() => fill.style.width = st.pct + '%');
   });
   const feed = $('feed'); feed.textContent = '';
   today.feed.forEach((f) => {
-    const who = el('span', { className: 'who' }, el('b', { textContent: f.name }), ` aus ${f.city}`);
-    if (f.guest) who.append(el('span', { className: 'tag', textContent: 'Gast' }));
-    feed.append(el('li', {}, who, el('span', { className: 'ans', textContent: f.answer })));
+    const name = el('span', {}, el('b', { textContent: f.name }), ` aus ${f.city}`);
+    if (f.guest) name.append(el('span', { className: 'tag', textContent: 'Gast' }));
+    const ini = el('span', { className: 'ini', textContent: (f.name[0] || '?').toUpperCase() }); ini.setAttribute('aria-hidden', 'true');
+    feed.append(el('li', {}, ini, el('div', { className: 'txt' }, name, el('span', { className: 'sub', textContent: f.answer }))));
   });
 }
 
@@ -194,7 +232,7 @@ setInterval(() => {
 // ---------- Rangliste ----------
 document.querySelectorAll('.seg button').forEach((b) => b.onclick = () => {
   boardKey = b.dataset.board;
-  document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('active', x === b));
+  document.querySelectorAll('.seg button').forEach((x) => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
   renderBoard();
 });
 async function loadBoard() { boardData = await api('leaderboard'); renderBoard(); }
@@ -204,7 +242,7 @@ function renderBoard() {
   if (!rows.length) list.append(el('li', { className: 'hint', textContent: 'Noch keine Einträge.' }));
   rows.forEach((u, i) => {
     const medal = ['🥇', '🥈', '🥉'][i] || i + 1;
-    const val = boardKey === 'byStreak' ? `🔥 ${u.streak}` : `⭐ ${u.points}`;
+    const val = boardKey === 'byStreak' ? `${u.streak} ${u.streak === 1 ? 'Tag' : 'Tage'}` : `${fmt(u.points)} P.`;
     list.append(el('li', { className: me && me.username === u.username ? 'me' : '' },
       el('span', { className: 'pos', textContent: medal }),
       el('span', { className: 'nm' }, u.username, el('small', { textContent: `${u.city} · Level ${u.level}` })),
@@ -220,20 +258,23 @@ async function renderProfile() {
   const r = await api('me'); me = r.user; renderUserbox();
   $('p-avatar').textContent = me.username[0].toUpperCase();
   $('p-name').textContent = me.username;
-  $('p-city').textContent = '📍 ' + me.city;
+  $('p-city').textContent = me.city;
   $('p-streak').textContent = me.streak;
   $('p-best').textContent = me.bestStreak;
   $('p-points').textContent = me.points;
   $('p-level').textContent = me.level;
   const prev = 50 * (me.level - 1) ** 2;
-  $('p-levelbar').style.width = Math.round(((me.points - prev) / (me.nextLevelAt - prev)) * 100) + '%';
+  const lvlPct = Math.round(((me.points - prev) / (me.nextLevelAt - prev)) * 100);
+  $('p-levelbar').style.width = lvlPct + '%';
+  $('p-levelbar-wrap').setAttribute('aria-valuenow', lvlPct);
+  $('p-levelbar-wrap').setAttribute('aria-label', `Level ${me.level}, ${lvlPct} Prozent bis Level ${me.level + 1}`);
   $('p-levelhint').textContent = `Noch ${me.nextLevelAt - me.points} Punkte bis Level ${me.level + 1}. Längere Streaks = mehr Punkte pro Tag!`;
   const badges = $('p-badges'); badges.textContent = '';
   me.badges.forEach((b) => badges.append(el('div', { className: 'badge' + (b.earned ? '' : ' locked'), title: b.name }, el('span', { className: 'ico', textContent: b.emoji }), b.name)));
   const hist = $('p-history'); hist.textContent = '';
   const { items } = await api('history');
   if (!items.length) hist.append(el('li', { className: 'hint', textContent: 'Noch keine Antworten.' }));
-  items.forEach((h) => hist.append(el('li', {}, el('span', { className: 'who', textContent: `${h.emoji} ${new Date(h.date).toLocaleDateString('de-AT')} – ${h.question}` }), el('span', { className: 'ans', textContent: h.answer }))));
+  items.forEach((h) => { const ini = el('span', { className: 'ini', textContent: h.emoji }); ini.setAttribute('aria-hidden', 'true'); hist.append(el('li', {}, ini, el('div', { className: 'txt' }, el('b', { textContent: h.answer }), el('span', { className: 'sub', textContent: `${new Date(h.date).toLocaleDateString('de-AT')} · ${h.question}` })))); });
 }
 $('logout-btn').onclick = async () => { await api('logout', {}); me = null; renderUserbox(); showTab('today'); loadToday(); toast('Ausgeloggt.'); };
 
@@ -243,8 +284,8 @@ function openAuth(mode) {
   authMode = mode; $('modal').classList.remove('hidden'); $('auth-error').textContent = '';
   const reg = mode === 'register';
   $('modal-title').textContent = reg ? 'Account erstellen' : 'Einloggen';
-  $('auth-submit').textContent = reg ? 'Los geht’s 🔥' : 'Einloggen';
-  $('a-city').classList.toggle('hidden', !reg);
+  $('auth-submit').textContent = reg ? 'Account erstellen' : 'Einloggen';
+  $('a-city-wrap').classList.toggle('hidden', !reg);
   $('a-password').autocomplete = reg ? 'new-password' : 'current-password';
   if (reg && !$('a-username').value) { $('a-username').value = localStorage.getItem('guestName') || ''; $('a-city').value = localStorage.getItem('guestCity') || ''; }
   const sw = $('auth-switch'); sw.textContent = reg ? 'Schon registriert? ' : 'Neu hier? ';

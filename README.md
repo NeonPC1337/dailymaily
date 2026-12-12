@@ -85,7 +85,10 @@ Optional: `PORT=8080 node server.js`, Zeitzone mit `TZ_APP=Europe/Berlin` (Stand
 | `server.js` | Lokaler HTTP-Server, REST-API, Speicherung in `data/db.json` (wird beim ersten Start angelegt, nicht im Repo) |
 | `worker/worker.js` | Dieselbe API als Cloudflare Worker mit D1-Datenbank, für den Live-Betrieb mit GitHub Pages |
 | `questions.js` | Fragenpool – einfach Fragen ergänzen (danach `npm run sync-worker`) |
-| `docs/` | Frontend (HTML/CSS/JS, mobil optimiert), `logo.svg`, `config.js` (Server-Adresse) – wird von GitHub Pages ausgeliefert |
+| `docs/` | Frontend (HTML/CSS/JS, mobil optimiert), `config.js` (Server-Adresse) – wird von GitHub Pages ausgeliefert |
+| `docs/tokens.css`, `docs/icons/`, `docs/logo.svg` | **Automatisch erzeugt** aus `shared/design-tokens.json` und `brand/` mit `npm run design` – nicht von Hand ändern |
+| `docs/fonts/` | Bricolage Grotesque + Nunito Sans (variabel, Latin, SIL OFL 1.1 – Lizenzen liegen daneben) |
+| `tools/tokens-to-css.js` | Erzeugt `docs/tokens.css` und kopiert Logo/Icons. Nach jeder Änderung an den Tokens oder am Logo ausführen |
 | `start.bat` | Startskript für Windows |
 
 ## Logik

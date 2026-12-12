@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "sync-worker": "node tools/sync-worker.js"
+    "sync-worker": "node tools/sync-worker.js",
+    "design": "node tools/tokens-to-css.js"
   },
   "engines": {
     "node": ">=18"
