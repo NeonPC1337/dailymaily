@@ -1,0 +1,77 @@
+name: Android
+
+on:
+  push:
+    paths: ['android/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    env:
+      # Optional: Server-Adresse fest in die APK einbauen (Repository → Settings → Variables → DM_API_URL)
+      DM_API_URL: ${{ vars.DM_API_URL }}
+      HAS_KEY: ${{ secrets.DM_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Tests (JUnit + Compose-UI-Tests mit Robolectric)
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Screenshots ins Log (base64, für das Review durch die Agenten)
+        run: |
+          for f in app/build/screenshots/*.png; do
+            echo "===SHOT $(basename "$f")==="; base64 -w0 "$f"; echo; echo "===END==="
+          done
+
+      - name: Debug-APK bauen
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Debug-APK hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: dailymaily-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Testberichte hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: android/app/build/reports/tests/
+
+      # Release-APK nur, wenn der Signaturschlüssel als GitHub-Secret hinterlegt ist (siehe android/README.md)
+      - name: Release-APK signiert bauen
+        if: ${{ env.HAS_KEY == 'true' }}
+        env:
+          DM_KEYSTORE_BASE64: ${{ secrets.DM_KEYSTORE_BASE64 }}
+          DM_KEYSTORE_PASSWORD: ${{ secrets.DM_KEYSTORE_PASSWORD }}
+          DM_KEY_ALIAS: ${{ secrets.DM_KEY_ALIAS }}
+          DM_KEY_PASSWORD: ${{ secrets.DM_KEY_PASSWORD }}
+        run: |
+          echo "$DM_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          DM_KEYSTORE_PATH="$RUNNER_TEMP/release.jks" ./gradlew --no-daemon assembleRelease
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Release-APK hochladen
+        if: ${{ env.HAS_KEY == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dailymaily-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
