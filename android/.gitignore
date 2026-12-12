@@ -8,3 +8,6 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+
+# Root-.gitignore schließt data/ (Server-Datenbank) aus – Kotlin-Paket data trotzdem einchecken
+!**/at/dailymaily/app/data/
