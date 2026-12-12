@@ -1,0 +1,182 @@
+{
+  "$description": "Format angelehnt an W3C Design Tokens ($value/$type). DailyMaily – deine Tagesfrage. Eine Quelle für Web, iOS und Android. Verantwortlich: Design & UX. Stand 12.12.2026, Version 1.0. Werte nicht in den Apps überschreiben – Änderungen nur hier.",
+  "meta": {
+    "version": "1.0.0",
+    "units": "Längen in px (Web) = pt (iOS) = dp (Android). Schriftgrößen: px = pt = sp.",
+    "themes": "color.light und color.dark haben dieselben Schlüssel. Die App folgt der Systemeinstellung."
+  },
+
+  "color": {
+    "light": {
+      "bg":          { "$type": "color", "$value": "#FFF7EE", "$description": "Seitenhintergrund (Creme)" },
+      "surface":     { "$type": "color", "$value": "#FFFFFF", "$description": "Karten, Eingabefelder" },
+      "surfaceSunk": { "$type": "color", "$value": "#F5EBE0", "$description": "Balken-Hintergrund, Trennlinien im Feed" },
+      "ink":         { "$type": "color", "$value": "#1F1A17", "$description": "Text, primärer Button, Navigation" },
+      "onInk":       { "$type": "color", "$value": "#FFF7EE", "$description": "Text auf ink (primärer Button)" },
+      "muted":       { "$type": "color", "$value": "#6B5E55", "$description": "Nebentext – 5,9:1 auf bg" },
+      "line":        { "$type": "color", "$value": "#EFE3D6", "$description": "Rahmen (dekorativ)" },
+      "lineStrong":  { "$type": "color", "$value": "#C9B6A4", "$description": "Rahmen von Eingabefeldern" },
+      "accent":      { "$type": "color", "$value": "#FF6A3D", "$description": "Fragekarte, Ergebniskarte, aktive Navigation, eigener Balken" },
+      "onAccent":    { "$type": "color", "$value": "#1F1A17", "$description": "Text/Icons auf accent. NIE Weiß (2,85:1)" },
+      "accentText":  { "$type": "color", "$value": "#B83A14", "$description": "Orange als Text, Link, gewählter Tab – 5,4:1 auf bg" },
+      "brandMaily":  { "$type": "color", "$value": "#E8552A", "$description": "Nur „Maily“ im Schriftzug (große, fette Schrift, 3,4:1)" },
+      "gold":        { "$type": "color", "$value": "#FFB03D", "$description": "Streak, Abzeichen, Unikat-Karte" },
+      "onGold":      { "$type": "color", "$value": "#1F1A17" },
+      "goldSoft":    { "$type": "color", "$value": "#FFF0D6", "$description": "Hinweise, ausgewählte Antwort" },
+      "freeze":      { "$type": "color", "$value": "#E4F0FB", "$description": "Streak-Freeze" },
+      "badgeBlue":   { "$type": "color", "$value": "#9EC9F0", "$description": "Share-Karte Variante Abzeichen" },
+      "success":     { "$type": "color", "$value": "#2E7346", "$description": "live-Punkt, Tipp richtig" },
+      "danger":      { "$type": "color", "$value": "#B3261E", "$description": "Fehlermeldungen" },
+      "barNeutral":  { "$type": "color", "$value": "#CDBBA8", "$description": "Balken fremder Antworten" },
+      "overlay":     { "$type": "color", "$value": "#1F1A1766", "$description": "Abdunklung hinter Sheets/Dialogen" }
+    },
+    "dark": {
+      "bg":          { "$type": "color", "$value": "#17120F" },
+      "surface":     { "$type": "color", "$value": "#231C18" },
+      "surfaceSunk": { "$type": "color", "$value": "#2E2520" },
+      "ink":         { "$type": "color", "$value": "#FFF3E6" },
+      "onInk":       { "$type": "color", "$value": "#17120F" },
+      "muted":       { "$type": "color", "$value": "#C2B2A3", "$description": "9,0:1 auf bg" },
+      "line":        { "$type": "color", "$value": "#3A2F28" },
+      "lineStrong":  { "$type": "color", "$value": "#5E4E43" },
+      "accent":      { "$type": "color", "$value": "#FF6A3D" },
+      "onAccent":    { "$type": "color", "$value": "#1F1A17", "$description": "Auch im dunklen Theme dunkler Text auf Orange" },
+      "accentText":  { "$type": "color", "$value": "#FF9466", "$description": "8,6:1 auf bg" },
+      "brandMaily":  { "$type": "color", "$value": "#FF6A3D" },
+      "gold":        { "$type": "color", "$value": "#FFB03D" },
+      "onGold":      { "$type": "color", "$value": "#1F1A17" },
+      "goldSoft":    { "$type": "color", "$value": "#3B2A12" },
+      "freeze":      { "$type": "color", "$value": "#1C2C3B" },
+      "badgeBlue":   { "$type": "color", "$value": "#9EC9F0" },
+      "success":     { "$type": "color", "$value": "#6CC48A" },
+      "danger":      { "$type": "color", "$value": "#F2B8B5" },
+      "barNeutral":  { "$type": "color", "$value": "#6E5D50" },
+      "overlay":     { "$type": "color", "$value": "#00000099" }
+    },
+    "answerDots": {
+      "$description": "Farbpunkte für Farbfragen. Schlüssel = normalisierte Antwort (klein, ohne Leerzeichen). Unbekannte Antwort = kein Punkt.",
+      "schwarz": { "$type": "color", "$value": "#1F1A17" },
+      "weiß":    { "$type": "color", "$value": "#FFFFFF" },
+      "grau":    { "$type": "color", "$value": "#9A9590" },
+      "blau":    { "$type": "color", "$value": "#2F5FD0" },
+      "grün":    { "$type": "color", "$value": "#3F8F5A" },
+      "rot":     { "$type": "color", "$value": "#D23B2E" },
+      "gelb":    { "$type": "color", "$value": "#F5C431" },
+      "beige":   { "$type": "color", "$value": "#E7D3B5" },
+      "braun":   { "$type": "color", "$value": "#7A5233" },
+      "rosa":    { "$type": "color", "$value": "#F2A7C3" },
+      "lila":    { "$type": "color", "$value": "#7B57C9" },
+      "orange":  { "$type": "color", "$value": "#FF8A3D" }
+    },
+    "brandGradient": {
+      "$type": "gradient",
+      "$value": [ { "color": "#FF6A3D", "position": 0 }, { "color": "#FFB03D", "position": 1 } ],
+      "$description": "Nur Logo/App-Icon, diagonal von links oben nach rechts unten. Nicht für Flächen in der App."
+    }
+  },
+
+  "font": {
+    "family": {
+      "display": { "$type": "fontFamily", "$value": "Bricolage Grotesque", "$description": "Überschriften, große Zahlen. Variable Font, eingebettet (OFL). Fallback: SF Pro Rounded / Roboto" },
+      "text":    { "$type": "fontFamily", "$value": "Nunito Sans", "$description": "Fließtext, Buttons, Labels. Variable Font, eingebettet (OFL). Fallback: SF Pro / Roboto" }
+    },
+    "files": {
+      "$description": "Diese zwei Dateien in die Apps legen (Google Fonts, SIL Open Font License 1.1). Web: selbst gehostet als woff2.",
+      "display": "BricolageGrotesque[opsz,wdth,wght].ttf",
+      "text": "NunitoSans[YTLC,opsz,wdth,wght].ttf"
+    },
+    "weight": {
+      "regular":   { "$type": "fontWeight", "$value": 400 },
+      "semibold":  { "$type": "fontWeight", "$value": 600 },
+      "bold":      { "$type": "fontWeight", "$value": 700 },
+      "extrabold": { "$type": "fontWeight", "$value": 800 }
+    }
+  },
+
+  "typography": {
+    "$description": "size/lineHeight in px=pt=sp. iosTextStyle = Basis für Dynamic Type (UIFontMetrics(forTextStyle:)). Android in sp, skaliert automatisch mit der Systemschriftgröße.",
+    "bigNumber":   { "$type": "typography", "$value": { "fontFamily": "{font.family.display}", "fontWeight": 800, "fontSize": 84, "lineHeight": 0.95, "letterSpacing": -2 },   "iosTextStyle": "largeTitle", "maxScale": 1.4, "use": "„312 andere“, Stadt-Abfrage-Zahl" },
+    "question":    { "$type": "typography", "$value": { "fontFamily": "{font.family.display}", "fontWeight": 800, "fontSize": 32, "lineHeight": 1.08, "letterSpacing": -0.6 }, "iosTextStyle": "title1", "use": "Frage auf der Fragekarte" },
+    "title":       { "$type": "typography", "$value": { "fontFamily": "{font.family.display}", "fontWeight": 800, "fontSize": 24, "lineHeight": 1.15, "letterSpacing": -0.3 }, "iosTextStyle": "title2", "use": "Screen-Titel (Rangliste, Profil)" },
+    "headline":    { "$type": "typography", "$value": { "fontFamily": "{font.family.display}", "fontWeight": 800, "fontSize": 19, "lineHeight": 1.2,  "letterSpacing": 0 },    "iosTextStyle": "headline", "use": "Kartenüberschriften" },
+    "brand":       { "$type": "typography", "$value": { "fontFamily": "{font.family.display}", "fontWeight": 800, "fontSize": 21, "lineHeight": 1.1,  "letterSpacing": -0.3 }, "iosTextStyle": "headline", "use": "Schriftzug DailyMaily in der Kopfzeile (oder Wortmarken-SVG)" },
+    "bodyLarge":   { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 700, "fontSize": 16, "lineHeight": 1.3,  "letterSpacing": 0 },    "iosTextStyle": "body", "use": "Antwort-Buttons, wichtige Zeilen" },
+    "body":        { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 400, "fontSize": 15, "lineHeight": 1.35, "letterSpacing": 0 },    "iosTextStyle": "subheadline", "use": "Fließtext" },
+    "button":      { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 800, "fontSize": 17, "lineHeight": 1.2,  "letterSpacing": 0 },    "iosTextStyle": "headline", "use": "Haupt-Button" },
+    "buttonSmall": { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 800, "fontSize": 15, "lineHeight": 1.2,  "letterSpacing": 0 },    "iosTextStyle": "subheadline" },
+    "caption":     { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 600, "fontSize": 13, "lineHeight": 1.3,  "letterSpacing": 0 },    "iosTextStyle": "footnote", "use": "Hinweise, Nebentexte (muted)" },
+    "overline":    { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 800, "fontSize": 13, "lineHeight": 1.2,  "letterSpacing": 0.6, "textCase": "uppercase" }, "iosTextStyle": "footnote", "use": "Datum auf der Fragekarte, „Deine Antwort“" },
+    "tabLabel":    { "$type": "typography", "$value": { "fontFamily": "{font.family.text}",    "fontWeight": 700, "fontSize": 12, "lineHeight": 1.2,  "letterSpacing": 0 },    "iosTextStyle": "caption1", "use": "Nur Web – in den Apps zeichnet die System-Leiste ihre Labels selbst" }
+  },
+
+  "space": {
+    "$description": "Abstände. screenX = Seitenrand links/rechts.",
+    "xxs":     { "$type": "dimension", "$value": 4 },
+    "xs":      { "$type": "dimension", "$value": 6 },
+    "s":       { "$type": "dimension", "$value": 8 },
+    "m":       { "$type": "dimension", "$value": 10 },
+    "l":       { "$type": "dimension", "$value": 14 },
+    "xl":      { "$type": "dimension", "$value": 16 },
+    "xxl":     { "$type": "dimension", "$value": 20 },
+    "xxxl":    { "$type": "dimension", "$value": 24 },
+    "screenX": { "$type": "dimension", "$value": 16 },
+    "cardPad": { "$type": "dimension", "$value": 18 },
+    "cardGap": { "$type": "dimension", "$value": 14, "$description": "Abstand zwischen Karten" },
+    "gridGap": { "$type": "dimension", "$value": 10, "$description": "Antwort-Raster" }
+  },
+
+  "radius": {
+    "input":    { "$type": "dimension", "$value": 14, "$description": "Eingabefelder, kleine Buttons" },
+    "button":   { "$type": "dimension", "$value": 18, "$description": "Haupt-Button, Antwort-Buttons" },
+    "cardS":    { "$type": "dimension", "$value": 18, "$description": "Hinweiskarten" },
+    "card":     { "$type": "dimension", "$value": 24, "$description": "Standardkarte" },
+    "question": { "$type": "dimension", "$value": 28, "$description": "Frage- und Ergebniskarte" },
+    "pill":     { "$type": "dimension", "$value": 999 },
+    "appIcon":  { "$type": "dimension", "$value": "22%", "$description": "Nur Web/Logo – iOS und Android runden das Icon selbst" }
+  },
+
+  "size": {
+    "touchMin":        { "$type": "dimension", "$value": 44, "$description": "iOS-Minimum. Android: 48 (siehe touchMinAndroid)" },
+    "touchMinAndroid": { "$type": "dimension", "$value": 48 },
+    "input":           { "$type": "dimension", "$value": 48 },
+    "answerButton":    { "$type": "dimension", "$value": 56, "$description": "Mindesthöhe – wächst bei großer Schrift mit" },
+    "buttonPrimary":   { "$type": "dimension", "$value": 56 },
+    "buttonSecondary": { "$type": "dimension", "$value": 52 },
+    "iconS":           { "$type": "dimension", "$value": 18 },
+    "iconM":           { "$type": "dimension", "$value": 22 },
+    "iconL":           { "$type": "dimension", "$value": 26 },
+    "iconStroke":      { "$type": "dimension", "$value": 2, "$description": "Strich-Icons, runde Enden. iOS: SF Symbols erlaubt (Gewicht .semibold)" },
+    "avatar":          { "$type": "dimension", "$value": 36 },
+    "answerDot":       { "$type": "dimension", "$value": 18 },
+    "barHeight":       { "$type": "dimension", "$value": 12 },
+    "contentMaxWidth": { "$type": "dimension", "$value": 560, "$description": "Web und Tablet: Inhalt mittig, nie breiter" }
+  },
+
+  "limits": {
+    "ownAnswerMaxChars": 40,
+    "usernameMaxChars": 20,
+    "barsMaxVisible": 8,
+    "freeTextBarMinCount": 3,
+    "freeTextBarMinShare": 0.01,
+    "cityMinAnswersForName": 5,
+    "recentCitySearches": 3
+  },
+
+  "motion": {
+    "barGrow":       { "$type": "duration", "$value": "600ms", "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+    "rewardBounce":  { "$type": "duration", "$value": "320ms", "easing": "spring(damping 0.6)" },
+    "screenFade":    { "$type": "duration", "$value": "200ms", "easing": "ease-out" },
+    "reducedMotion": "Bei „Bewegung reduzieren“ (iOS) / „Animationen entfernen“ (Android) / prefers-reduced-motion (Web): alle Animationen aus, Balken sofort in Endbreite."
+  },
+
+  "shareCard": {
+    "story":  { "width": 1080, "height": 1920, "designScale": 3, "safeTop": 250, "safeBottom": 340, "safeX": 72 },
+    "square": { "width": 1080, "height": 1080, "designScale": 3, "safe": 72 },
+    "variants": {
+      "normal":    "{color.light.accent}",
+      "unikat":    "{color.light.gold}",
+      "abzeichen": "{color.light.badgeBlue}"
+    },
+    "$description": "Share-Karte ist immer hell (auch im dunklen Theme) – sie wird außerhalb der App gesehen."
+  }
+}
