@@ -34,6 +34,12 @@ jobs:
       - name: Tests (JUnit + Compose-UI-Tests mit Robolectric)
         run: ./gradlew --no-daemon testDebugUnitTest
 
+      - name: Screenshots ins Log (base64, für das Review durch die Agenten)
+        run: |
+          for f in app/build/screenshots/*.png; do
+            echo "===SHOT $(basename "$f")==="; base64 -w0 "$f"; echo; echo "===END==="
+          done
+
       - name: Debug-APK bauen
         run: ./gradlew --no-daemon assembleDebug
 
