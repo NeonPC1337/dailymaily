@@ -39,4 +39,15 @@ class ValidationTest {
         assertTrue(Validation.isValidPassword("123456"))
         assertFalse(Validation.isValidPassword("12345"))
     }
+
+    @Test fun typedPreset_becomesPreset_likeIos() {
+        assertEquals("Grau", Validation.effectiveAnswer("grau", null, listOf("Schwarz", "Grau")))
+        assertEquals("Lila", Validation.effectiveAnswer("Lila", "Grau", listOf("Grau")))
+    }
+
+    @Test fun limit_doesNotCutEmoji() {
+        val s = "x".repeat(39) + "😀"   // 39 + 2 UTF-16-Einheiten
+        assertEquals("x".repeat(39), Validation.limit(s, 40))
+        assertEquals(40, Validation.remaining(""))
+    }
 }

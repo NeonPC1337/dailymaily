@@ -23,6 +23,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import at.dailymaily.app.util.AnswerColors
+import at.dailymaily.app.util.Validation
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -104,7 +111,7 @@ fun TodayScreen(state: TodayUiState, me: User?, actions: TodayActions, modifier:
             if (t == null) {
                 if (state.loadError != null) {
                     DmCard {
-                        SectionTitle("Keine Verbindung")
+                        SectionTitle("Das hat nicht geklappt")
                         ErrorText(state.loadError)
                         PrimaryButton("Nochmal versuchen", actions.reload)
                     }
@@ -135,14 +142,17 @@ private fun WhoAreYou(state: TodayUiState, actions: TodayActions) {
             Modifier.testTag("guestName"),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
         )
+        if (state.nameInvalid) Text(Validation.NAME_HINT, style = MaterialTheme.typography.bodySmall, color = Dm.colors.error)
         DmTextField(
             state.guestCity, actions.guestCity, "Stadt",
             Modifier.testTag("guestCity"),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SmallButton("Account erstellen", actions.openRegister, Modifier.weight(1f))
-            GhostButton("Einloggen", actions.openLogin, Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Hint("Schon einen Account?")
+            TextButton(onClick = actions.openLogin, modifier = Modifier.heightIn(min = Dm.touch)) {
+                Text("Einloggen", style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp), color = Dm.colors.accentText)
+            }
         }
     }
 }
@@ -159,34 +169,19 @@ private fun QuestionCard(t: Today, countdownMs: Long) {
             .testTag("questionCard"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(formatQuestionDate(t.date), style = MaterialTheme.typography.labelMedium, color = c.onAccent)
-        Text(t.question.emoji, fontSize = 44.sp, modifier = Modifier.semantics { contentDescription = "" })
+        Text(formatQuestionDate(t.date).uppercase(), style = MaterialTheme.typography.labelMedium, color = c.onAccent)
+        Text(t.question.emoji, fontSize = 56.sp, modifier = Modifier.clearAndSetSemantics { })
         Text(
-            t.question.text, style = MaterialTheme.typography.headlineMedium, color = c.onAccent,
+            t.question.text, style = MaterialTheme.typography.displaySmall, color = c.onAccent,
             modifier = Modifier.semantics { heading() },
         )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(Texts.answersCount(t.total), style = MaterialTheme.typography.labelMedium, color = c.onAccent)
-            Text(
-                "Nächste Frage in ${formatCountdown(countdownMs)}",
-                style = MaterialTheme.typography.labelMedium, color = c.onAccent,
-            )
-        }
+        val cd = formatCountdown(countdownMs)
+        Text(
+            "${Texts.answersCount(t.total)} · 🕒 $cd",
+            style = MaterialTheme.typography.bodySmall, color = c.onAccent,
+            modifier = Modifier.clearAndSetSemantics { contentDescription = "${Texts.answersCount(t.total)}, nächste Frage in $cd" },
+        )
     }
-}
-
-/** Farbpunkte bei Farbfragen (UX: „Antworten mit Farbpunkten“). */
-private fun colorDot(option: String): Color? = when (option.lowercase()) {
-    "schwarz" -> Color(0xFF1F1A17)
-    "weiß" -> Color(0xFFFFFFFF)
-    "grau" -> Color(0xFF9A928B)
-    "blau" -> Color(0xFF2F6FDE)
-    "rot" -> Color(0xFFE0362C)
-    "grün" -> Color(0xFF2E9E57)
-    "gelb" -> Color(0xFFF7C928)
-    "braun" -> Color(0xFF7A4E2D)
-    "beige" -> Color(0xFFE3D2B4)
-    else -> null
 }
 
 @Composable
@@ -212,7 +207,7 @@ private fun AnswerArea(state: TodayUiState, loggedIn: Boolean, t: Today, actions
         keyboardActions = KeyboardActions(onSend = { actions.submit() }),
     )
     Text(
-        "${state.typed.length}/40", style = MaterialTheme.typography.bodySmall, color = c.muted,
+        "noch ${Validation.remaining(state.typed)} Zeichen", style = MaterialTheme.typography.bodySmall, color = c.muted,
         modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.End,
     )
     ErrorText(state.answerError)
@@ -222,7 +217,10 @@ private fun AnswerArea(state: TodayUiState, loggedIn: Boolean, t: Today, actions
         Modifier.testTag("submit"),
         enabled = state.canSubmit(loggedIn),
     )
+    Hint("Ergebnisse siehst du erst nach deiner Antwort – kein Spoilern 🙈")
 }
+
+private val RAINBOW = listOf(Color(0xFFD23B2E), Color(0xFFF5C431), Color(0xFF3F8F5A), Color(0xFF2F5FD0), Color(0xFF7B57C9), Color(0xFFD23B2E))
 
 @Composable
 private fun OptionButton(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -233,17 +231,20 @@ private fun OptionButton(text: String, selected: Boolean, onClick: () -> Unit, m
             .heightIn(min = 52.dp)
             .clip(shape)
             .background(if (selected) c.goldSoft else c.surface)
-            .border(if (selected) 2.dp else 1.dp, if (selected) c.accent else c.line, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.accent else c.lineStrong, shape)
             .clickable(role = Role.RadioButton, onClick = onClick)
             .semantics { this.selected = selected }
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        colorDot(text)?.let { dot ->
-            Box(Modifier.size(14.dp).clip(CircleShape).background(dot).border(1.dp, c.line, CircleShape))
+        val dot = AnswerColors.color(text)
+        if (dot != null) {
+            Box(Modifier.size(16.dp).clip(CircleShape).background(dot).border(1.dp, c.lineStrong, CircleShape))
+        } else if (AnswerColors.isMulticolor(text)) {
+            Box(Modifier.size(16.dp).clip(CircleShape).background(Brush.sweepGradient(RAINBOW)).border(1.dp, c.lineStrong, CircleShape))
         }
-        Text(text, style = MaterialTheme.typography.labelLarge, color = c.ink)
+        Text(text, style = MaterialTheme.typography.titleMedium, color = c.ink)
     }
 }
 
@@ -261,13 +262,16 @@ private fun Results(state: TodayUiState, me: User?, t: Today, actions: TodayActi
     }
 
     DmCard(modifier = Modifier.testTag("myResult")) {
-        Hint("Deine Antwort")
-        Text(t.myAnswer.orEmpty(), style = MaterialTheme.typography.titleLarge, color = c.accentText)
+        Text("DEINE ANTWORT", style = MaterialTheme.typography.labelMedium, color = c.muted)
+        Text(t.myAnswer.orEmpty(), style = MaterialTheme.typography.headlineMedium, color = c.accentText)
         Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Text(Texts.sameBig(t), style = MaterialTheme.typography.displayLarge, color = c.ink)
             Text(Texts.sameSub(t), style = MaterialTheme.typography.bodyLarge, color = c.ink)
         }
-        t.sameCity?.let { Text(Texts.sameCityLine(it), style = MaterialTheme.typography.bodyMedium, color = c.muted) }
+        t.sameCity?.let {
+            HorizontalDivider(color = c.line)
+            Text(Texts.sameCityLine(it), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             SmallButton("Teilen", actions.share, Modifier.weight(1f))
             GhostButton("Freunde fragen", actions.share, Modifier.weight(1f))
@@ -276,7 +280,7 @@ private fun Results(state: TodayUiState, me: User?, t: Today, actions: TodayActi
 
     if (me == null) {
         DmCard(color = c.goldSoft, border = c.gold) {
-            Text("🔥 Streak sichern", style = MaterialTheme.typography.titleMedium, color = c.ink)
+            Text("🔥 Sichere deinen Streak – dauert 10 Sekunden", style = MaterialTheme.typography.titleMedium, color = c.ink)
             Hint("Mit einem Account sammelst du Streaks, Punkte und Abzeichen – ohne E-Mail.")
             SmallButton("Account erstellen", actions.openRegister)
         }
@@ -303,34 +307,33 @@ private fun Results(state: TodayUiState, me: User?, t: Today, actions: TodayActi
 @Composable
 private fun CityLookup(state: TodayUiState, t: Today, actions: TodayActions) {
     val c = Dm.colors
-    var showSuggestions by remember { mutableStateOf(false) }
     DmCard(modifier = Modifier.testTag("cityLookup")) {
         SectionTitle("Stadt-Abfrage")
         Hint("Wie viele Leute haben in einer bestimmten Stadt dasselbe geantwortet wie du?")
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             DmTextField(
-                state.cityQuery, { actions.cityQuery(it); showSuggestions = true }, "Stadt, z.B. Graz",
+                state.cityQuery, actions.cityQuery, "Stadt, z.B. Graz",
                 Modifier.weight(1f).testTag("cityInput"),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { showSuggestions = false; actions.lookupCity() }),
+                keyboardActions = KeyboardActions(onSearch = { actions.lookupCity() }),
             )
-            SmallButton("Nachschauen", { showSuggestions = false; actions.lookupCity() })
+            SmallButton("Nachschauen", actions.lookupCity)
         }
-        // Vorschläge: Städte, aus denen heute schon jemand geantwortet hat (wie <datalist> im Web)
-        val q = state.cityQuery.trim()
-        val suggestions = t.allCities.orEmpty()
-            .filter { q.isNotEmpty() && it.startsWith(q, ignoreCase = true) && !it.equals(q, ignoreCase = true) }
-            .take(5)
-        if (showSuggestions && suggestions.isNotEmpty()) {
-            Column {
-                suggestions.forEach { s ->
+        // Vorschlags-Chips: Städte, aus denen heute schon jemand geantwortet hat (wie <datalist> im Web)
+        val cities = t.allCities.orEmpty()
+        if (cities.isNotEmpty()) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                cities.forEach { city ->
+                    val active = city.equals(state.cityQuery.trim(), ignoreCase = true)
                     Text(
-                        "📍 $s", style = MaterialTheme.typography.bodyLarge, color = c.ink,
+                        city, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp),
+                        color = if (active) c.onAccent else c.ink,
                         modifier = Modifier
-                            .fillMaxWidth()
                             .heightIn(min = Dm.touch)
-                            .clickable { actions.cityQuery(s); showSuggestions = false; actions.lookupCity() }
-                            .padding(vertical = 12.dp),
+                            .clip(RoundedCornerShape(50))
+                            .background(if (active) c.accent else c.goldSoft)
+                            .clickable { actions.cityQuery(city); actions.lookupCity() }
+                            .padding(horizontal = 14.dp, vertical = 13.dp),
                     )
                 }
             }
@@ -366,10 +369,10 @@ private fun StatRow(st: AnswerStat, mine: Boolean) {
             )
             Text("${Texts.people(st.count)} · ${st.pct} %", style = MaterialTheme.typography.bodySmall, color = c.muted)
         }
-        Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).background(c.line)) {
+        Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)).background(c.surfaceSunk)) {
             Box(
                 Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight()
-                    .clip(RoundedCornerShape(5.dp)).background(if (mine) c.accent else c.gold),
+                    .clip(RoundedCornerShape(5.dp)).background(if (mine) c.accent else c.barNeutral),
             )
         }
     }

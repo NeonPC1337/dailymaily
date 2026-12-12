@@ -17,6 +17,11 @@ fun msUntilViennaMidnight(now: Instant = Instant.now()): Long {
     return Duration.between(local, next).toMillis()
 }
 
+/** Ziel des Countdowns: Server-Angabe (nextQuestionIn) ist maßgeblich, fehlt sie, bis Mitternacht Wien rechnen. */
+fun countdownTarget(serverMillis: Long?, nowMs: Long): Long =
+    if (serverMillis != null && serverMillis > 0) nowMs + serverMillis
+    else nowMs + msUntilViennaMidnight(Instant.ofEpochMilli(nowMs))
+
 /** Format wie im Web: "7:05:09" (Stunden ohne führende Null). Negative Werte → "0:00:00". */
 fun formatCountdown(ms: Long): String {
     val total = (ms.coerceAtLeast(0) / 1000)

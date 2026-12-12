@@ -51,6 +51,8 @@ class ScreenshotTest {
         save("${prefix}_2_nach_antwort")
         rule.onNodeWithTag("tab_Leaderboard").performClick()
         save("${prefix}_3_rangliste")
+        rule.onNodeWithTag("tab_Profile").performClick()
+        save("${prefix}_4_profil")
     }
 
     @Test fun light() = flow(false, "hell")

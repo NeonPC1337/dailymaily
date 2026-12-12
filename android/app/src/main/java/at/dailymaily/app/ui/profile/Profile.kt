@@ -18,6 +18,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.sp
+import at.dailymaily.app.ui.AuthMode
+import at.dailymaily.app.ui.AuthUiState
+import at.dailymaily.app.util.Validation
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -97,8 +108,8 @@ class ProfileViewModel(private val api: DailyMailyApi, private val session: Sess
 fun ProfileScreen(
     me: User?,
     state: ProfileUiState,
-    onRegister: () -> Unit,
-    onLogin: () -> Unit,
+    auth: AuthUiState,
+    authActions: AuthActions,
     onLogout: () -> Unit,
     onServerUrl: (String) -> Unit,
     onSaveServer: () -> Unit,
@@ -109,12 +120,7 @@ fun ProfileScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (me == null) {
-            DmCard {
-                SectionTitle("Noch kein Account?")
-                Hint("Mit Account sammelst du Streaks, Punkte, Level und Abzeichen und landest in der Rangliste. Keine E-Mail nötig.")
-                PrimaryButton("Account erstellen", onRegister)
-                GhostButton("Einloggen", onLogin, Modifier.fillMaxWidth())
-            }
+            AuthCard(auth, authActions)
         } else {
             UserProfile(me, state)
             GhostButton("Ausloggen", onLogout, Modifier.fillMaxWidth())
@@ -149,13 +155,11 @@ private fun UserProfile(me: User, state: ProfileUiState) {
     }
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Tile("⭐", me.points.toString(), "Punkte", Modifier.weight(1f))
-        Tile("📈", me.level.toString(), "Level", Modifier.weight(1f))
+        Tile("💬", me.totalAnswers.toString(), "Antworten", Modifier.weight(1f))
     }
     DmCard {
-        SectionTitle("Level-Fortschritt")
-        val prev = 50 * (me.level - 1) * (me.level - 1)
-        val span = (me.nextLevelAt - prev).coerceAtLeast(1)
-        val frac = ((me.points - prev).toFloat() / span).coerceIn(0f, 1f)
+        SectionTitle("Level ${me.level}")
+        val frac = levelProgress(me.points, me.level, me.nextLevelAt)
         Box(
             Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)).background(c.line)
                 .semantics { contentDescription = "Level-Fortschritt ${(frac * 100).roundToInt()} Prozent" },
@@ -231,5 +235,69 @@ private fun ServerCard(state: ProfileUiState, onServerUrl: (String) -> Unit, onS
             SmallButton("Speichern", onSave)
             if (state.serverSaved) Hint("Gespeichert ✓")
         }
+    }
+}
+
+/** Fortschritt zum nächsten Level (0…1). Level n beginnt bei 50·(n−1)² Punkten (StreakText.levelProgress in iOS). */
+fun levelProgress(points: Int, level: Int, nextLevelAt: Int): Float {
+    val prev = 50 * (level - 1) * (level - 1)
+    val span = nextLevelAt - prev
+    if (span <= 0) return 0f
+    return ((points - prev).toFloat() / span).coerceIn(0f, 1f)
+}
+
+data class AuthActions(
+    val mode: (AuthMode) -> Unit = {},
+    val username: (String) -> Unit = {},
+    val city: (String) -> Unit = {},
+    val password: (String) -> Unit = {},
+    val submit: () -> Unit = {},
+)
+
+/** Gast: Einloggen / Account erstellen direkt im Profil-Tab (wie iOS; im Web ein Modal). */
+@Composable
+private fun AuthCard(state: AuthUiState, a: AuthActions) {
+    val c = Dm.colors
+    val reg = state.mode == AuthMode.Register
+    DmCard(modifier = Modifier.testTag("authCard")) {
+        SectionTitle("Noch kein Account?")
+        Hint("Mit Account sammelst du Streaks, Punkte, Level und Abzeichen und landest in der Rangliste. Keine E-Mail nötig.")
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(Dm.radiusInput)).background(c.surfaceSunk).padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            listOf(AuthMode.Login to "Einloggen", AuthMode.Register to "Account erstellen").forEach { (m, label) ->
+                val active = m == state.mode
+                Box(
+                    Modifier.weight(1f).heightIn(min = Dm.touch).clip(RoundedCornerShape(Dm.radiusInput - 4.dp))
+                        .background(if (active) c.surface else c.surfaceSunk)
+                        .clickable(role = Role.Tab) { a.mode(m) }
+                        .semantics { selected = active },
+                    contentAlignment = Alignment.Center,
+                ) { Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp), color = c.ink) }
+            }
+        }
+        DmTextField(
+            state.username, a.username, "Username", Modifier.testTag("authUsername"),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+        )
+        if (reg) {
+            DmTextField(
+                state.city, a.city, "Stadt", Modifier.testTag("authCity"),
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
+            )
+        }
+        DmTextField(
+            state.password, a.password, "Passwort (min. 6 Zeichen)", Modifier.testTag("authPassword"),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { a.submit() }),
+            visualTransformation = PasswordVisualTransformation(),
+        )
+        if (reg) Hint("Username: ${Validation.NAME_HINT}. Passwort: mindestens 6 Zeichen.")
+        ErrorText(state.error)
+        PrimaryButton(
+            if (state.busy) "Bitte warten…" else if (reg) "Los geht’s 🔥" else "Einloggen",
+            a.submit, Modifier.testTag("authSubmit"), enabled = !state.busy,
+        )
     }
 }

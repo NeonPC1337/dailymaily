@@ -88,4 +88,22 @@ class TodayFlowUiTest {
         rule.waitForIdle()
         rule.onNodeWithText("Noch kein Account?").assertExists()
     }
+
+    @Test fun headerLogin_opensProfile_andShowsServerError() {
+        start()
+        rule.onNodeWithTag("headerLogin").performClick()
+        rule.waitForIdle()
+        rule.onNodeWithTag("authCard").assertExists()
+        rule.onNodeWithTag("authUsername").performTextInput("Peter87")
+        rule.onNodeWithTag("authPassword").performTextInput("falsch1")
+        rule.onNodeWithTag("authSubmit").performScrollTo().performClick()
+        rule.waitForIdle()
+        rule.onNodeWithText("Username oder Passwort falsch.").performScrollTo().assertExists()
+    }
+
+    @Test fun invalidGuestName_showsHint() {
+        start()
+        rule.onNodeWithTag("guestName").performTextInput("Peter Pan")
+        rule.onNodeWithText("3–20 Zeichen, nur Buchstaben, Zahlen, _ . -").assertExists()
+    }
 }

@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 enum class AuthMode { Login, Register }
 
 data class AuthUiState(
-    val open: Boolean = false,
     val mode: AuthMode = AuthMode.Login,
     val username: String = "",
     val city: String = "",
@@ -27,7 +26,7 @@ data class AuthUiState(
 
 /**
  * Wer ist eingeloggt? Gemeinsamer Zustand für alle Tabs (entspricht `me` in docs/app.js)
- * plus Login/Registrierung (Modal im Web, Dialog in der App).
+ * plus Login/Registrierung (Modal im Web, Karte im Profil-Tab wie in iOS).
  */
 class SessionViewModel(private val api: DailyMailyApi, private val session: SessionStore) : ViewModel() {
     private val _me = MutableStateFlow<User?>(null)
@@ -60,13 +59,12 @@ class SessionViewModel(private val api: DailyMailyApi, private val session: Sess
         // Bei der Registrierung Gast-Name und Stadt vorausfüllen (wie im Web)
         val prefill = mode == AuthMode.Register && cur.username.isBlank()
         _auth.value = cur.copy(
-            open = true, mode = mode, error = null, busy = false,
+            mode = mode, error = null, busy = false,
             username = if (prefill) session.guestName() else cur.username,
             city = if (prefill) session.guestCity() else cur.city,
         )
     }
 
-    fun closeAuth() = _auth.update { it.copy(open = false, password = "", error = null) }
     fun onUsername(v: String) = _auth.update { it.copy(username = Validation.limit(v, Validation.NAME_MAX)) }
     fun onCity(v: String) = _auth.update { it.copy(city = Validation.limit(v, Validation.CITY_MAX)) }
     fun onPassword(v: String) = _auth.update { it.copy(password = v) }

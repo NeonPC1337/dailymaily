@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.dailymaily.app.R
 
-/** Design-Tokens aus claude/tagesfrage-design-ux.md (hell = Standard, dunkel = Option). */
+/** Design-Tokens aus shared/design-tokens.json v1.0 (Design & UX) – Werte nicht in der App ändern, nur dort. */
 @Immutable
 data class DmColors(
     val bg: Color,
@@ -26,6 +26,14 @@ data class DmColors(
     val ink: Color,
     val muted: Color,
     val line: Color,
+    /** Rahmen von Eingabefeldern. */
+    val lineStrong: Color,
+    /** Balken-Hintergrund. */
+    val surfaceSunk: Color,
+    /** Balken fremder Antworten. */
+    val barNeutral: Color,
+    /** Nur „Maily“ im Schriftzug. */
+    val brandMaily: Color,
     val accent: Color,
     /** Text auf accent – immer dunkel (Weiß auf Orange erfüllt den Kontrast nicht). */
     val onAccent: Color,
@@ -41,17 +49,19 @@ data class DmColors(
 
 val LightDm = DmColors(
     bg = Color(0xFFFFF7EE), surface = Color(0xFFFFFFFF), ink = Color(0xFF1F1A17), muted = Color(0xFF6B5E55),
-    line = Color(0xFFEFE3D6), accent = Color(0xFFFF6A3D), onAccent = Color(0xFF1F1A17), accentText = Color(0xFFB83A14),
+    line = Color(0xFFEFE3D6), lineStrong = Color(0xFFC9B6A4), surfaceSunk = Color(0xFFF5EBE0), barNeutral = Color(0xFFCDBBA8),
+    brandMaily = Color(0xFFE8552A), accent = Color(0xFFFF6A3D), onAccent = Color(0xFF1F1A17), accentText = Color(0xFFB83A14),
     gold = Color(0xFFFFB03D), goldSoft = Color(0xFFFFF0D6), freeze = Color(0xFFE4F0FB),
     nav = Color(0xFF1F1A17), onNav = Color(0xFFFFF7EE), error = Color(0xFFB3261E),
 )
 
-// Dunkles Theme: von Android abgeleitet (UX hat nur hell spezifiziert) – Markenfarben bleiben gleich.
 val DarkDm = DmColors(
-    bg = Color(0xFF17130F), surface = Color(0xFF241E19), ink = Color(0xFFF6EEE6), muted = Color(0xFFBFB0A3),
-    line = Color(0xFF3A3029), accent = Color(0xFFFF6A3D), onAccent = Color(0xFF1F1A17), accentText = Color(0xFFFF9A73),
-    gold = Color(0xFFFFB03D), goldSoft = Color(0xFF3A2E17), freeze = Color(0xFF1E2A36),
-    nav = Color(0xFF0E0B09), onNav = Color(0xFFF6EEE6), error = Color(0xFFF2B8B5),
+    bg = Color(0xFF17120F), surface = Color(0xFF231C18), ink = Color(0xFFFFF3E6), muted = Color(0xFFC2B2A3),
+    line = Color(0xFF3A2F28), lineStrong = Color(0xFF5E4E43), surfaceSunk = Color(0xFF2E2520), barNeutral = Color(0xFF6E5D50),
+    brandMaily = Color(0xFFFF6A3D), accent = Color(0xFFFF6A3D), onAccent = Color(0xFF1F1A17), accentText = Color(0xFFFF9466),
+    gold = Color(0xFFFFB03D), goldSoft = Color(0xFF3B2A12), freeze = Color(0xFF1C2C3B),
+    // Primärer Button = ink/onInk laut Tokens; die Leiste unten bleibt dunkel
+    nav = Color(0xFF0E0B09), onNav = Color(0xFFFFF3E6), error = Color(0xFFF2B8B5),
 )
 
 val LocalDm = staticCompositionLocalOf { LightDm }
@@ -65,15 +75,17 @@ val Nunito = FontFamily(
 )
 
 private val DmTypography = Typography(
-    displayLarge = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 56.sp, lineHeight = 60.sp),
-    headlineMedium = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 26.sp, lineHeight = 31.sp),
-    titleLarge = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, lineHeight = 25.sp),
-    titleMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, lineHeight = 22.sp),
-    bodyLarge = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp),
-    bodyMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 21.sp),
-    bodySmall = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
-    labelLarge = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp, lineHeight = 20.sp),
-    labelMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 13.sp, lineHeight = 17.sp),
+    // Token bigNumber (84) – in der App 72 sp, damit 3-stellige Zahlen auf 360 dp mit großer Schrift passen
+    displayLarge = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 72.sp, lineHeight = 70.sp, letterSpacing = (-2).sp),
+    displaySmall = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 32.sp, lineHeight = 35.sp, letterSpacing = (-0.6).sp), // question
+    headlineMedium = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp), // title
+    titleLarge = TextStyle(fontFamily = Bricolage, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp, lineHeight = 23.sp), // headline
+    titleMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Bold, fontSize = 16.sp, lineHeight = 21.sp), // bodyLarge
+    bodyLarge = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 21.sp),
+    bodyMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 20.sp), // body
+    bodySmall = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp), // caption
+    labelLarge = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, lineHeight = 20.sp), // button
+    labelMedium = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp, lineHeight = 16.sp, letterSpacing = 0.6.sp), // overline
 )
 
 object Dm {

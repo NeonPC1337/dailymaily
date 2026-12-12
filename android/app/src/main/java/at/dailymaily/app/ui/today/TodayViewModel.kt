@@ -10,6 +10,7 @@ import at.dailymaily.app.data.SessionStore
 import at.dailymaily.app.data.Today
 import at.dailymaily.app.data.User
 import at.dailymaily.app.util.Validation
+import at.dailymaily.app.util.countdownTarget
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +40,9 @@ data class TodayUiState(
     fun canSubmit(loggedIn: Boolean): Boolean =
         !submitting && today?.answered == false &&
             Validation.canSubmit(typed, selected, loggedIn, guestName, guestCity)
+
+    /** Gast hat einen Namen eingegeben, der nicht den Regeln entspricht (für den roten Hinweis). */
+    val nameInvalid: Boolean get() = guestName.isNotBlank() && !Validation.isValidName(guestName)
 }
 
 /**
@@ -80,14 +84,14 @@ class TodayViewModel(
     }
 
     private fun apply(t: Today, keepReward: Boolean) {
-        target = now() + t.nextQuestionIn
+        target = countdownTarget(t.nextQuestionIn, now())
         _state.update {
             it.copy(
                 loading = false, loadError = null, today = t,
                 reward = if (keepReward) t.reward else null,
                 selected = if (t.answered) null else it.selected?.takeIf { s -> t.question.options?.contains(s) == true },
                 cityQuery = if (it.cityQuery.isBlank()) t.sameCity?.city ?: "" else it.cityQuery,
-                countdownMs = t.nextQuestionIn,
+                countdownMs = target - now(),
             )
         }
         if (tick && ticker == null) startTicker()
@@ -110,6 +114,7 @@ class TodayViewModel(
         }
     }
 
+    /** Antippen einer Vorgabe leert das eigene Feld. */
     fun select(option: String) = _state.update {
         it.copy(selected = if (it.selected == option) null else option, typed = "", answerError = null)
     }
@@ -128,7 +133,7 @@ class TodayViewModel(
     fun submit(loggedIn: Boolean) {
         if (!canSubmit(loggedIn)) return
         val s = _state.value
-        val answer = Validation.effectiveAnswer(s.typed, s.selected) ?: return
+        val answer = Validation.effectiveAnswer(s.typed, s.selected, s.today?.question?.options) ?: return
         _state.update { it.copy(submitting = true, answerError = null) }
         viewModelScope.launch {
             try {

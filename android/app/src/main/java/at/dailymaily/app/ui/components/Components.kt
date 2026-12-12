@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import at.dailymaily.app.ui.theme.Dm
 
 @Composable
@@ -93,7 +94,7 @@ fun SmallButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
         shape = RoundedCornerShape(Dm.radiusInput),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Dm.colors.nav, contentColor = Dm.colors.onNav),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp)) }
 }
 
 @Composable
@@ -104,7 +105,7 @@ fun GhostButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
         shape = RoundedCornerShape(Dm.radiusInput),
         border = BorderStroke(1.5.dp, Dm.colors.ink),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Dm.colors.ink),
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+    ) { Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp)) }
 }
 
 @Composable
@@ -130,7 +131,7 @@ fun DmTextField(
         visualTransformation = visualTransformation,
         textStyle = MaterialTheme.typography.bodyLarge,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = Dm.colors.accent, unfocusedBorderColor = Dm.colors.line,
+            focusedBorderColor = Dm.colors.accent, unfocusedBorderColor = Dm.colors.lineStrong,
             focusedContainerColor = Dm.colors.surface, unfocusedContainerColor = Dm.colors.surface,
             cursorColor = Dm.colors.accentText, focusedTextColor = Dm.colors.ink, unfocusedTextColor = Dm.colors.ink,
         ),

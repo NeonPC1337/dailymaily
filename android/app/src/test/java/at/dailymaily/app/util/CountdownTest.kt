@@ -40,4 +40,11 @@ class CountdownTest {
         assertEquals("12.12.2026", formatShortDate("2026-12-12"))
         assertEquals("kaputt", formatQuestionDate("kaputt"))
     }
+
+    @Test fun target_prefersServer_elseViennaMidnight() {
+        val now = Instant.parse("2026-12-12T10:00:00Z").toEpochMilli()
+        assertEquals(now + 5000, countdownTarget(5000, now))
+        assertEquals(now + 13 * 3600_000L, countdownTarget(0, now))
+        assertEquals(now + 13 * 3600_000L, countdownTarget(null, now))
+    }
 }

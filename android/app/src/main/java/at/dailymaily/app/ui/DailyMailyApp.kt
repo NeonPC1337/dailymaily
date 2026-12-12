@@ -52,6 +52,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -63,6 +64,7 @@ import at.dailymaily.app.data.SessionStore
 import at.dailymaily.app.ui.components.Pill
 import at.dailymaily.app.ui.leaderboard.LeaderboardScreen
 import at.dailymaily.app.ui.leaderboard.LeaderboardViewModel
+import at.dailymaily.app.ui.profile.AuthActions
 import at.dailymaily.app.ui.profile.ProfileScreen
 import at.dailymaily.app.ui.profile.ProfileViewModel
 import at.dailymaily.app.ui.theme.Dm
@@ -136,7 +138,7 @@ fun DailyMailyApp(api: DailyMailyApi, session: SessionStore, tickCountdown: Bool
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
-            Header(me?.streak, me?.points, onLogin = { sessionVm.openAuth(AuthMode.Login) })
+            Header(me?.streak, me?.points, onLogin = { sessionVm.openAuth(AuthMode.Login); tab = Tab.Profile })
         },
         bottomBar = { BottomBar(tab) { tab = it } },
     ) { padding ->
@@ -153,16 +155,19 @@ fun DailyMailyApp(api: DailyMailyApi, session: SessionStore, tickCountdown: Bool
                         submit = { todayVm.submit(me != null) },
                         cityQuery = { todayVm.onCityQuery(it) },
                         lookupCity = todayVm::lookupCity,
-                        openRegister = { sessionVm.openAuth(AuthMode.Register) },
-                        openLogin = { sessionVm.openAuth(AuthMode.Login) },
+                        openRegister = { sessionVm.openAuth(AuthMode.Register); tab = Tab.Profile },
+                        openLogin = { sessionVm.openAuth(AuthMode.Login); tab = Tab.Profile },
                         share = share,
                     ),
                 )
                 Tab.Leaderboard -> LeaderboardScreen(boardState, me?.username, boardVm::setKey, { boardVm.load() })
                 Tab.Profile -> ProfileScreen(
-                    me, profileState,
-                    onRegister = { sessionVm.openAuth(AuthMode.Register) },
-                    onLogin = { sessionVm.openAuth(AuthMode.Login) },
+                    me, profileState, auth,
+                    AuthActions(
+                        mode = { sessionVm.openAuth(it) },
+                        username = sessionVm::onUsername, city = sessionVm::onCity, password = sessionVm::onPassword,
+                        submit = sessionVm::submitAuth,
+                    ),
                     onLogout = { sessionVm.logout() },
                     onServerUrl = profileVm::onServerUrl,
                     onSaveServer = {
@@ -176,13 +181,6 @@ fun DailyMailyApp(api: DailyMailyApi, session: SessionStore, tickCountdown: Bool
         }
     }
 
-    if (auth.open) {
-        AuthDialog(
-            auth,
-            onUsername = sessionVm::onUsername, onCity = sessionVm::onCity, onPassword = sessionVm::onPassword,
-            onSubmit = sessionVm::submitAuth, onSwitch = { sessionVm.openAuth(it) }, onClose = { sessionVm.closeAuth() },
-        )
-    }
 }
 
 @Composable
@@ -198,9 +196,9 @@ private fun Header(streak: Int?, points: Int?, onLogin: () -> Unit) {
             Text(
                 buildAnnotatedString {
                     append("Daily")
-                    withStyle(SpanStyle(color = c.accentText)) { append("Maily") }
+                    withStyle(SpanStyle(color = c.brandMaily)) { append("Maily") }
                 },
-                style = MaterialTheme.typography.titleLarge, color = c.ink,
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp), color = c.ink,
             )
             Text("deine Tagesfrage", style = MaterialTheme.typography.bodySmall, color = c.muted)
         }
@@ -209,7 +207,7 @@ private fun Header(streak: Int?, points: Int?, onLogin: () -> Unit) {
         } else {
             Text(
                 "Einloggen", style = MaterialTheme.typography.labelLarge, color = c.accentText,
-                modifier = Modifier.heightIn(min = Dm.touch).clip(RoundedCornerShape(8.dp)).clickable(onClick = onLogin)
+                modifier = Modifier.testTag("headerLogin").heightIn(min = Dm.touch).clip(RoundedCornerShape(8.dp)).clickable(onClick = onLogin)
                     .padding(horizontal = 8.dp, vertical = 14.dp),
             )
         }
@@ -236,7 +234,7 @@ private fun BottomBar(active: Tab, onSelect: (Tab) -> Unit) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 Icon(t.icon, contentDescription = null, tint = if (sel) c.onAccent else c.onNav)
-                Text(t.label, style = MaterialTheme.typography.labelMedium, color = if (sel) c.onAccent else c.onNav)
+                Text(t.label, style = MaterialTheme.typography.bodySmall, color = if (sel) c.onAccent else c.onNav)
             }
         }
     }
