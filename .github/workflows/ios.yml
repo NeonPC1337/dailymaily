@@ -1,0 +1,79 @@
+name: iOS
+
+# Baut die iOS-App auf einem macOS-Runner und führt Unit- und UI-Tests aus
+# (kleines iPhone SE + großes Pro Max). Screenshots der UI-Tests liegen danach als Artefakt bereit.
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.device }})
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ["iPhone SE", "Pro Max"]
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode-Version
+        run: xcodebuild -version
+
+      - name: XcodeGen installieren und Projekt erzeugen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Simulator auswählen
+        id: sim
+        run: |
+          # Neueste verfügbare iOS-Laufzeit, passendes Gerät nehmen
+          LINE=$(xcrun simctl list devices available | awk '/^-- iOS/{rt=$0} /${{ matrix.device }}/{print rt " || " $0}' | tail -1)
+          echo "Gewählt: $LINE"
+          UDID=$(echo "$LINE" | grep -Eo '[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}' | tail -1)
+          test -n "$UDID" || { xcrun simctl list devices available; exit 1; }
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Bauen und testen
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project DailyMaily.xcodeproj \
+            -scheme DailyMaily \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee xcodebuild.log | grep -E "error:|warning: .*DailyMaily|Test Case .*(passed|failed)|Executed|TEST (SUCCEEDED|FAILED)|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "TEST SUCCEEDED" xcodebuild.log
+
+      - name: Fehlerausgabe
+        if: failure()
+        run: grep -E "error:|failed|Fehler" xcodebuild.log | head -100 || true
+
+      - name: Screenshots exportieren
+        if: always()
+        run: |
+          mkdir -p screenshots
+          xcrun xcresulttool export attachments --path TestResults.xcresult --output-path screenshots || true
+          ls screenshots | head -50
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-ergebnisse-${{ matrix.device }}
+          path: |
+            ios/screenshots
+            ios/xcodebuild.log
+          retention-days: 14
