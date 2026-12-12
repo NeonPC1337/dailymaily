@@ -132,6 +132,9 @@ struct AnswerSection: View {
     @Bindable var vm: TodayViewModel
     @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var typing: Bool
+    /// Eigener Zustand fürs Textfeld: Ein Binding, das im Setter kürzt, aktualisiert das
+    /// Feld nicht zuverlässig (ab Zeichen 41 bliebe der Wert gleich → keine Änderung → Feld zeigt mehr an).
+    @State private var draft = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -148,9 +151,17 @@ struct AnswerSection: View {
 
             VStack(alignment: .trailing, spacing: 4) {
                 AppTextField(placeholder: (vm.question?.isTextOnly ?? false) ? "Deine Antwort…" : "Oder eigene Antwort eintippen…",
-                             text: Binding(get: { vm.typed }, set: { vm.updateTyped($0) }),
+                             text: $draft,
                              identifier: "customAnswer")
                     .focused($typing)
+                    .onChange(of: draft) { _, new in
+                        let limited = AnswerInput.limit(new)
+                        if limited != new { draft = limited }
+                        vm.updateTyped(limited)
+                    }
+                    .onChange(of: vm.typed) { _, new in
+                        if new != draft { draft = new }
+                    }
                     .submitLabel(.send)
                     .onSubmit { Task { await vm.submit() } }
                 Text("\(vm.remainingCharacters)")
