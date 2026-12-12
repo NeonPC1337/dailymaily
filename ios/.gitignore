@@ -1,0 +1,9 @@
+# Wird von XcodeGen erzeugt
+DailyMaily.xcodeproj/
+DailyMaily/Info.plist
+# Xcode
+DerivedData/
+*.xcresult
+xcuserdata/
+build/
+screenshots/
