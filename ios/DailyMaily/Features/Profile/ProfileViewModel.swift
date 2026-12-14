@@ -81,8 +81,8 @@ final class ProfileViewModel {
     func saveServerAddress() {
         app.serverConfig.customAddress = serverAddress
         serverAddress = app.serverConfig.customAddress
-        app.showToast(app.serverConfig.baseURL == nil ? "Server-Adresse ungültig." : "Server-Adresse gespeichert.")
+        app.showToast(app.serverConfig.baseURL == nil ? (serverAddress.isEmpty ? "Demo-Modus aktiv." : "Server-Adresse ungültig.") : "Server-Adresse gespeichert.")
     }
 
-    var activeServer: String { app.serverConfig.baseURL?.absoluteString ?? "nicht eingerichtet" }
+    var activeServer: String { app.serverConfig.baseURL?.absoluteString ?? "Demo-Modus (ohne Server)" }
 }

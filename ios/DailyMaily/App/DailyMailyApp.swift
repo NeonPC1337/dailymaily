@@ -34,8 +34,10 @@ enum AppEnvironment {
             let api = APIClient(baseURL: { URL(string: "https://mock.dailymaily.test")! }, transport: mock, credentials: creds)
             return AppModel(api: api, guestProfile: GuestProfileStore(defaults: defaults), serverConfig: config)
         }
+        // Ohne eingetragene Server-Adresse läuft die App im Demo-Modus (Tagesfrage aus fragen.txt, Daten nur auf dem Gerät).
         let config = ServerConfig()
-        let api = APIClient(baseURL: { config.baseURL }, transport: URLSessionTransport(), credentials: KeychainCredentialStore())
+        let transport = RoutingTransport(demo: DemoServer(), live: URLSessionTransport())
+        let api = APIClient(baseURL: { config.baseURL ?? DemoServer.baseURL }, transport: transport, credentials: KeychainCredentialStore())
         return AppModel(api: api, guestProfile: GuestProfileStore(), serverConfig: config)
     }
 }
