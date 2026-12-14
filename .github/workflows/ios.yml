@@ -80,8 +80,8 @@ jobs:
 
   ipa:
     name: iPhone-App (IPA zum Installieren)
-    # Intel-Runner: die arm64-Macs von GitHub sind oft überlastet (Jobs wurden nicht angenommen)
-    runs-on: macos-15-intel
+    # macOS 26: am 14.12. wurden Jobs auf macos-15 (arm64 und Intel) nicht angenommen
+    runs-on: macos-26
     timeout-minutes: 45
     defaults:
       run:
